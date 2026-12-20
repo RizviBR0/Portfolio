@@ -1,188 +1,68 @@
-import { useRef, useState, type CSSProperties } from "react";
-import {
-  AnimatePresence,
-  motion,
-  useReducedMotion,
-  useScroll,
-  useTransform,
-} from "framer-motion";
-import { ArrowUpRight, ChevronLeft, ChevronRight } from "lucide-react";
-import { FadeIn } from "./FadeIn";
-import { projects } from "../data/projectsData";
+import { ArrowUpRight, ArrowRight } from "lucide-react";
+import { Accordion, AccordionItem } from "../vendor/boardui/accordion";
+import { projects, campusProjects } from "../data/projectsData";
+import { Reveal } from "./Reveal";
 import type { ProjectItem } from "../types/project";
-import { motionEase } from "../lib/motion";
 
-function ProjectCard({
-  project,
-  index,
-  total,
-}: {
-  project: ProjectItem;
-  index: number;
-  total: number;
-}) {
-  const [activeImage, setActiveImage] = useState(0);
-  const shouldReduceMotion = useReducedMotion();
-  const stackRef = useRef<HTMLDivElement>(null);
-  const { scrollYProgress } = useScroll({
-    target: stackRef,
-    offset: ["start 92%", "end 8%"],
-  });
-  const cardScale = useTransform(
-    scrollYProgress,
-    [0, 0.2, 0.82, 1],
-    [0.965, 1, 1, index === total - 1 ? 1 : 0.94],
-  );
-  const cardRotate = useTransform(
-    scrollYProgress,
-    [0, 0.2, 0.82, 1],
-    [index % 2 ? 0.65 : -0.65, 0, 0, index % 2 ? -0.45 : 0.45],
-  );
-  const cardOpacity = useTransform(
-    scrollYProgress,
-    [0, 0.1, 0.88, 1],
-    [0.05, 1, 1, index === total - 1 ? 1 : 0.72],
-  );
-  const galleryItem = project.gallery[activeImage];
-
-  const moveGallery = (direction: number) => {
-    setActiveImage((current) =>
-      (current + direction + project.gallery.length) % project.gallery.length,
-    );
-  };
-
+function ProjectTile({ project }: { project: ProjectItem }) {
   return (
-    <div
-      ref={stackRef}
-      className="project-stack-item"
-      style={{
-        "--stack-index": index,
-        "--stack-count": total,
-      } as CSSProperties}
-    >
-      <motion.article
-        className="project-card"
-        initial={{ y: shouldReduceMotion ? 0 : 56 }}
-        whileInView={{ y: 0 }}
-        viewport={{ once: true, amount: 0.12 }}
-        transition={{ duration: shouldReduceMotion ? 0.01 : 0.82, ease: motionEase }}
-        style={shouldReduceMotion ? undefined : {
-          scale: cardScale,
-          rotate: cardRotate,
-          opacity: cardOpacity,
-        }}
-      >
-        <div className="project-card__glow" aria-hidden="true" />
-
-        <div className="project-card__content">
-          <header>
-            <div className="project-card__meta">
-              <span className="project-card__number" aria-hidden="true">{project.num}</span>
-              <span className="project-card__label">{project.label}</span>
-            </div>
-            <h3>{project.name}</h3>
-          </header>
-
-          <p className="project-card__description">{project.cardDescription}</p>
-
-          <div>
-            <p className="project-card__tech-label">Main technologies</p>
-            <ul className="project-card__tags" aria-label={`${project.name} technologies`}>
-              {project.tags.map((technology) => (
-                <li key={technology}>{technology}</li>
-              ))}
-            </ul>
+    <a className={`project-tile ${project.slug}`} href={`/projects/${project.slug}`}>
+      <div className="tile-art" aria-hidden="true">
+        {project.slug === "arohon" ? (
+          <div className="screens">
+            {project.gallery.slice(0, 2).map(({ src }) => (
+              <div className="phone" key={src}><img src={src} alt="" loading="lazy" /></div>
+            ))}
           </div>
-
-          <div className="project-card__actions">
-            <a href={`/projects/${project.slug}`} className="button button--primary button--small">
-              View case study
-              <ArrowUpRight aria-hidden="true" size={17} />
-            </a>
-            <a
-              href={project.link}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="button button--secondary button--small"
-              aria-label={`Open live ${project.name} project in a new tab`}
-            >
-              Live project
-              <ArrowUpRight aria-hidden="true" size={17} />
-            </a>
-          </div>
+        ) : (
+          <img src={project.gallery[0].src} alt="" loading="lazy" />
+        )}
+      </div>
+      <div className="tile-caption">
+        <div>
+          <h3>{project.name}</h3>
+          <p>{project.label}</p>
         </div>
-
-        <div className="project-card__media">
-          <div className="browser-frame" aria-live="polite">
-            <div className="browser-frame__bar" aria-hidden="true">
-              <span /><span /><span />
-              <div>{project.name.toLowerCase().replace(" ", "-")}.product</div>
-            </div>
-            <div className="browser-frame__image">
-              <AnimatePresence mode="wait" initial={false}>
-                <motion.img
-                  key={galleryItem.src}
-                  src={galleryItem.src}
-                  alt={galleryItem.alt}
-                  loading="lazy"
-                  decoding="async"
-                  initial={{ opacity: 0, x: shouldReduceMotion ? 0 : 14 }}
-                  animate={{ opacity: 1, x: 0 }}
-                  exit={{ opacity: 0, x: shouldReduceMotion ? 0 : -14 }}
-                  transition={{ duration: shouldReduceMotion ? 0.01 : 0.3, ease: motionEase }}
-                />
-              </AnimatePresence>
-            </div>
-          </div>
-
-          <div className="project-gallery-controls">
-            <p>
-              <span>{String(activeImage + 1).padStart(2, "0")}</span>
-              <span aria-hidden="true"> / </span>
-              <span>{String(project.gallery.length).padStart(2, "0")}</span>
-              <span className="sr-only"> — {galleryItem.title}</span>
-            </p>
-            <div>
-              <button type="button" onClick={() => moveGallery(-1)} aria-label={`Show previous ${project.name} screenshot`}>
-                <ChevronLeft aria-hidden="true" size={19} />
-              </button>
-              <button type="button" onClick={() => moveGallery(1)} aria-label={`Show next ${project.name} screenshot`}>
-                <ChevronRight aria-hidden="true" size={19} />
-              </button>
-            </div>
-          </div>
-        </div>
-      </motion.article>
-    </div>
+        <span className="round-arrow"><ArrowUpRight size={20} aria-hidden /></span>
+      </div>
+    </a>
   );
 }
 
 export function ProjectsSection() {
+  const more = projects.slice(3);
   return (
-    <section id="projects" className="section projects-section" aria-labelledby="projects-title">
-      <div className="site-container">
-        <FadeIn>
-          <p className="eyebrow justify-center">Selected full-stack products</p>
-          <h2 id="projects-title" className="section-title section-title--gradient text-center">
-            Projects
-          </h2>
-          <p className="section-intro">
-            Product design and engineering case studies spanning startup discovery,
-            private sharing, and creative-community platforms.
-          </p>
-        </FadeIn>
-
-        <div className="projects-list">
-          {projects.map((project, index) => (
-            <ProjectCard
-              key={project.slug}
-              project={project}
-              index={index}
-              total={projects.length}
-            />
-          ))}
-        </div>
+    <section className="work-section" id="projects" aria-labelledby="work-title">
+      <Reveal><h2 id="work-title">Selected <em>work</em></h2></Reveal>
+      <div className="work-grid">
+        {projects.slice(0, 3).map((project, i) => (
+          <Reveal key={project.slug} delay={i * 70}>
+            <ProjectTile project={project} />
+          </Reveal>
+        ))}
       </div>
+      <div className="more-work">
+        {more.map((project) => (
+          <a key={project.slug} className="project-link" href={`/projects/${project.slug}`}>
+            <span className="row-title">{project.name}<small>{project.label}</small></span>
+            <ArrowUpRight size={21} aria-hidden />
+          </a>
+        ))}
+        <Accordion indicator="plus">
+          {campusProjects.map(({ name, label, text, stack, action, href }) => (
+            <AccordionItem id={name} key={name} title={<span className="row-title">{name}<small>{label}</small></span>}>
+              <div className="row-detail">
+                <p>{text}</p>
+                <p>{stack}</p>
+                <a className="text-link" href={href} target="_blank" rel="noreferrer">
+                  {action}<ArrowUpRight size={17} aria-hidden />
+                </a>
+              </div>
+            </AccordionItem>
+          ))}
+        </Accordion>
+      </div>
+      <a className="archive-link" href="#designs">Browse the design archive <ArrowRight aria-hidden size={16} /></a>
     </section>
   );
 }

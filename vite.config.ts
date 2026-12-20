@@ -1,24 +1,34 @@
-import { defineConfig } from "vite";
+import { defineConfig, type Connect } from "vite";
 import react from "@vitejs/plugin-react";
 import tailwindcss from "@tailwindcss/vite";
-import path from "path";
+import path from "node:path";
+import config from "./vercel.json" with { type: "json" };
 
-// https://vite.dev/config/
+// Serve the same entry HTML (including project metadata) in Vite and on Vercel.
+const routes = new Map(config.rewrites.map(({ source, destination }) => [source, destination]));
+const projectPages: Connect.NextHandleFunction = (req, _res, next) => {
+  const url = new URL(req.url ?? "/", "http://localhost");
+  const entry = routes.get(url.pathname.replace(/\/$/, ""));
+  if (entry) req.url = entry + url.search;
+  next();
+};
+
 export default defineConfig({
-  plugins: [react(), tailwindcss()],
-  resolve: {
-    alias: {
-      "@": path.resolve(import.meta.dirname, "./src"),
+  plugins: [
+    react(),
+    tailwindcss(),
+    {
+      name: "portfolio-project-pages",
+      configureServer(server) { server.middlewares.use(projectPages); },
+      configurePreviewServer(server) { server.middlewares.use(projectPages); },
     },
+  ],
+  resolve: {
+    alias: { "@": path.resolve(import.meta.dirname, "./src") },
   },
   build: {
     rollupOptions: {
-      input: {
-        home: path.resolve(import.meta.dirname, "index.html"),
-        ideavault: path.resolve(import.meta.dirname, "projects/ideavault/index.html"),
-        woffSpace: path.resolve(import.meta.dirname, "projects/woff-space/index.html"),
-        loome: path.resolve(import.meta.dirname, "projects/loome/index.html"),
-      },
+      input: ["index.html", ...config.rewrites.map(({ destination }) => destination.slice(1))],
     },
   },
 });

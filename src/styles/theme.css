@@ -1,0 +1,62 @@
+.theme-toggle {
+  width: 32px;
+  height: 32px;
+  flex: none;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  color: var(--muted);
+}
+.theme-toggle::before {
+  content: "";
+  width: 16px;
+  height: 16px;
+  background: currentColor;
+  mask: url("../vendor/liquid-glass/sun.svg") center / contain no-repeat;
+}
+.theme-toggle:hover, .theme-toggle:focus-visible { color: var(--ink); background-color: var(--rule); }
+:root[data-theme="dark"] .theme-toggle::before { mask-image: url("../vendor/liquid-glass/moon.svg"); }
+:root[data-theme="dark"] {
+  --paper: #171619;
+  --ink: #faf6f3;
+  --muted: #beb8bc;
+  --rule: rgb(255 242 238 / 17%);
+  --focus: #a6bcff;
+}
+[data-theme="dark"] .brand-mark { filter: invert(1); }
+[data-theme="dark"] .ink-button {
+  background: linear-gradient(#fff, #e9e4e3);
+  border-color: #e9e4e3;
+  color: #131215;
+}
+[data-theme="dark"] .masthead a:not(.wordmark, .ink-button):hover,
+[data-theme="dark"] .gallery-controls button:is(:hover, :focus-visible),
+[data-theme="dark"] .close-button:hover,
+[data-theme="dark"] .contact-modal .copy:hover { background: #38353b; }
+[data-theme="dark"] .more-work button:hover,
+[data-theme="dark"] .project-link:hover,
+[data-theme="dark"] .career button:hover,
+[data-theme="dark"] .contact-modal a:hover { color: #c7bbff; }
+[data-theme="dark"] .contact-modal { --focus: #a6bcff; border: 1px solid var(--rule); }
+[data-theme="dark"] .intro p a:hover { text-decoration-color: currentColor; }
+/* These surfaces keep their own light backgrounds in both themes. */
+.profile-card, .round-arrow, .outro .email-line, .skip-link { --ink: #0b0a0b; }
+.skip-link { color: var(--ink); }
+@media (min-width: 761px) and (max-width: 850px) {
+  .masthead nav a { padding-inline: 7px; }
+  .masthead .wordmark { font-size: 18px; }
+}
+@media (max-width: 510px) {
+  .masthead nav a { padding-inline: 5px; font-size: 13px; }
+  .masthead nav .ink-button { padding-inline: 7px; margin-left: 3px; }
+  .masthead .wordmark { font-size: 16px; gap: 4px; }
+  .masthead .brand-mark { width: 24px; }
+}
+@media (max-width: 401px) {
+  .masthead nav .ink-button svg { display: none; }
+  .masthead .wordmark { font-size: 15px; }
+}
+@media (max-width: 379px) {
+  .masthead .wordmark { font-size: 0; gap: 0; }
+  .masthead .brand-mark { width: 29px; }
+}

@@ -1,66 +1,52 @@
-import { ArrowDownRight } from "lucide-react";
-import { FadeIn } from "./FadeIn";
-import moon from "../assets/decor/moon.webp";
-import orb from "../assets/decor/orb.webp";
-import lego from "../assets/decor/lego.webp";
-import group from "../assets/decor/group.webp";
-
-const aboutParagraphs = [
-  "I started my career in UI/UX design, working across user flows, wireframes, prototypes, and design systems. Wanting to bring those experiences to life led me into frontend development and eventually full-stack product engineering with React, Next.js, TypeScript, Node.js, and modern databases.",
-  "Today, I work across the product lifecycle — from understanding requirements and shaping UX to building production interfaces, APIs, dashboards, and scalable SaaS features. I care deeply about accessibility, performance, maintainable systems, and experiences that feel simple to the people using them.",
-  "My strongest advantage is the bridge between design and engineering: I can understand the user problem, design the interaction, and build the final product without losing intent between handoffs.",
-];
-
-const decorations = [
-  { src: moon, className: "about-object about-object--moon" },
-  { src: lego, className: "about-object about-object--lego" },
-  { src: orb, className: "about-object about-object--orb" },
-  { src: group, className: "about-object about-object--group" },
-];
+import { ArrowUpRight } from "lucide-react";
+import { certificates, experience, profileLinks } from "../data/siteData";
+import { Accordion, AccordionItem } from "../vendor/boardui/accordion";
+import { Reveal } from "./Reveal";
+import cng from "../assets/arohon/cng.webp";
 
 export function AboutSection() {
   return (
-    <section id="about" className="section section--about" aria-labelledby="about-title">
-      {decorations.map((decoration) => (
-        <img
-          key={decoration.src}
-          src={decoration.src}
-          alt=""
-          aria-hidden="true"
-          loading="lazy"
-          decoding="async"
-          className={decoration.className}
-        />
-      ))}
-
-      <div className="site-container relative z-10">
-        <FadeIn>
-          <p className="eyebrow justify-center">Design judgment, engineering depth</p>
-          <h2 id="about-title" className="section-title section-title--gradient text-center">
-            About me
-          </h2>
-        </FadeIn>
-
-        <div className="about-grid">
-          <FadeIn y={24} className="about-intro-wrap">
-            <p className="about-intro">
-              Product Engineer, Full-Stack Developer, and UI/UX Designer with 7+
-              years in digital product design and 3+ years in frontend development.
-              I combine product thinking, user-centered design, and modern engineering
-              to turn ideas into accessible, scalable web products.
-            </p>
-          </FadeIn>
-
-          <FadeIn delay={0.12} y={24} className="about-story">
-            {aboutParagraphs.map((paragraph) => (
-              <p key={paragraph}>{paragraph}</p>
+    <section id="about" className="about-section" aria-labelledby="about-title">
+      <div className="bio">
+        <Reveal><h2 id="about-title">A little <em>about me</em></h2></Reveal>
+        <p>I started in UI/UX design in 2018. I wanted to build the interactions I was drawing in Figma, so I learned to code.</p>
+        <p>These days I split my time between two products I co-founded. At Arohon, I work on rides and deliveries in Bangladesh. At Flexpoint, I build storefronts for creators.</p>
+        <p>I also take on contract work for SaaS products, mobile apps and AI integrations.</p>
+        <a className="text-link" href={profileLinks.linkedin} target="_blank" rel="noreferrer">
+          Find me on LinkedIn <ArrowUpRight size={18} aria-hidden />
+        </a>
+      </div>
+      <div className="career">
+        <h3>Experience</h3>
+        <Accordion indicator="plus" allowsMultipleExpanded>
+          {experience.map(({ company, role, dates, detail }) => (
+            <AccordionItem headingLevel={4} id={company} key={company}
+              title={<span className="row-title">{company}<small>{dates}</small></span>} description={role}>
+              <p>{detail}</p>
+              {company === "Arohon" && (
+                <a className="ride-link" href="/projects/arohon">
+                  <img src={cng} alt="" width="42" loading="lazy" />
+                  Inside Arohon <ArrowUpRight size={16} aria-hidden />
+                </a>
+              )}
+            </AccordionItem>
+          ))}
+        </Accordion>
+        <h3 id="education">Education</h3>
+        <Accordion indicator="plus">
+          <AccordionItem headingLevel={4} id="degree" title="Stamford University Bangladesh"
+            description="B.Sc. in Computer Science & Engineering">
+            <p>January 2023 – February 2027 (expected)</p>
+            <p>My university projects include Acadentra, an exam planner, and Ulala AI, a chatbot that answers questions using university sources.</p>
+          </AccordionItem>
+          <AccordionItem headingLevel={4} id="certificates" title="Professional certificates" description="Google and Meta">
+            {certificates.map(([name, provider, code]) => (
+              <a className="certificate" key={code} target="_blank" rel="noreferrer" href={`https://coursera.org/share/${code}`}>
+                <span>{name}<small>{provider}</small></span><ArrowUpRight size={17} aria-hidden />
+              </a>
             ))}
-            <a href="#contact" className="text-link">
-              Start a conversation
-              <ArrowDownRight aria-hidden="true" size={17} />
-            </a>
-          </FadeIn>
-        </div>
+          </AccordionItem>
+        </Accordion>
       </div>
     </section>
   );

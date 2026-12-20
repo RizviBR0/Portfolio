@@ -1,16 +1,20 @@
 {
   "name": "Sabbir Rizvi - Product Engineer",
   "short_name": "Sabbir Rizvi",
-  "description": "Product engineering portfolio featuring accessible SaaS, full-stack development, frontend engineering, and UI/UX product design.",
+  "description": "Sabbir Rizvi is a product engineer in Dhaka and Co-Founder & Head of Engineering at Arohon. Selected work in SaaS, mobile apps and AI integrations.",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#0C0C0C",
-  "theme_color": "#7621B0",
-  "orientation": "portrait-primary",
+  "background_color": "#f4efee",
+  "theme_color": "#f4efee",
   "icons": [
     {
+      "src": "/mark.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    },
+    {
       "src": "/favicon.png",
-      "sizes": "48x48",
+      "sizes": "180x180",
       "type": "image/png"
     }
   ]

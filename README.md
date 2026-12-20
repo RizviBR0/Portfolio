@@ -1,36 +1,45 @@
-# Sabbir Rizvi — Product Engineer Portfolio
+# Sabbir Rizvi — Product Engineer
 
-A multi-page React and TypeScript portfolio built with Vite, Tailwind CSS,
-Framer Motion, Lenis, and a lazily loaded Three.js hero treatment.
+A multi-page portfolio built with React, TypeScript, Vite and Tailwind CSS.
+The homepage introduces Sabbir, shows selected projects, and includes an
+interactive design archive. Each case study has its own HTML entry.
 
-## Routes
-
-- `/` — portfolio homepage
-- `/projects/ideavault` — IdeaVault case study
-- `/projects/woff-space` — Woff Space case study
-- `/projects/loome` — Loome case study
-
-Each route is emitted as its own HTML entry so project metadata is available
-without relying on client-side navigation.
-
-## Commands
+## Local development
 
 ```bash
-npm install
+npm ci
 npm run dev
-npm run lint
-npm run build
-npm run preview
 ```
 
-`npm run build` runs the TypeScript project build before producing the static
-multi-page output in `dist/`.
+Run `npm run lint` to check the code. `npm run build` type-checks the app
+and creates `dist/`. Use `npm run preview` to test the production build.
 
-## Content and SEO
+## Pages and content
 
-Project content is centralized in `src/data/projectsData.ts`. Shared portfolio
-links live in `src/data/siteData.ts`. Homepage metadata and structured data live
-in `index.html`; each project has a dedicated HTML entry under `projects/`.
+| Page | Path |
+| --- | --- |
+| Home | `/` |
+| Arohon | `/projects/arohon` |
+| Loome | `/projects/loome` |
+| Woff Space | `/projects/woff-space` |
+| IdeaVault | `/projects/ideavault` |
 
-Update `public/sitemap.xml`, the route HTML metadata, and project data together
-when adding or removing a case study.
+- Edit projects, case studies and gallery captions in `src/data/projectsData.ts`.
+- Update contact links, positions and certificates in `src/data/siteData.ts`.
+- Choose the work in the design archive in `src/components/DesignArchive.tsx`.
+- Edit the page title, sharing metadata, structured data and JavaScript-free summary in each page’s `index.html`.
+- When adding a case study, add its HTML file, `vercel.json` rewrite, home links and `public/sitemap.xml` entry. Vite reads the same routes for development, production and preview.
+
+## Components and media
+
+The profile card uses the [Liquid Glass button](https://liquidglass.onemorethink.dev/docs).
+[Bencho’s ASCII wake](https://bencho.dev/licence) supplies the interactive halftone in
+`src/components/ParticlePortrait.tsx`. The original cube is the default when rendering
+`<ASCIIWake />`. The portrait uses the dots palette and a flower-shaped mask.
+[BoardUI](https://www.boardui.com/) accordions display the expandable project and career entries.
+Component sources and licenses are in `src/vendor/`. The glass controls fall back to standard
+buttons for reduced motion or unavailable WebGL. Linquo loads when a visitor selects Live chat.
+
+The Arohon screens come from its [Google Play listing](https://play.google.com/store/apps/details?id=com.arohon.customer).
+The cover and vehicle artwork come from [Arohon](https://arohon.co/). Figtree and Instrument Serif
+are served locally through Fontsource.

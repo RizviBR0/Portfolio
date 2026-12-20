@@ -15,10 +15,23 @@ function flower(x: number, y: number) {
 
 export function ParticlePortrait() {
   const face = useRef<HTMLDivElement>(null);
+  const photo = useRef<HTMLImageElement>(null);
   const overlay = useRef<HTMLCanvasElement>(null);
   const particles = useRef<ReturnType<typeof createPortrait>>(undefined);
-  const scale = useRef({ x: 168, y: 180 });
   const tilt = useRef({ x: 0, y: 0 });
+  const scale = useRef({ x: 168, y: 180 });
+
+  useEffect(() => {
+    const image = photo.current!;
+    const canvas = overlay.current!;
+    const prepare = () => { particles.current = createPortrait(image, canvas); };
+    if (image.complete && image.naturalWidth) prepare();
+    else image.addEventListener("load", prepare, { once: true });
+    return () => {
+      image.removeEventListener("load", prepare);
+      particles.current = undefined;
+    };
+  }, []);
 
   useEffect(() => {
     const pose = face.current!;
@@ -48,8 +61,13 @@ export function ParticlePortrait() {
     const t = tilt.current;
     t.x += (u * direction - t.x) * follow;
     t.y += (v * direction - t.y) * follow;
+    const tilting = Math.hypot(u * direction - t.x, v * direction - t.y) > .001;
+    if (!tilting) {
+      t.x = u * direction;
+      t.y = v * direction;
+    }
     const amount = Math.hypot(t.x, t.y);
-    if (amount < .001) {
+    if (!amount) {
       t.x = t.y = 0;
       pose.style.transform = "";
     } else {
@@ -63,7 +81,7 @@ export function ParticlePortrait() {
     const px = dx * Math.cos(angle) - dy * Math.sin(angle);
     const py = dx * Math.sin(angle) + dy * Math.cos(angle);
     const floating = particles.current(px, py, spread, dt);
-    return floating || (!hovering && amount >= .001);
+    return floating || tilting;
   }, []);
 
   return (
@@ -72,8 +90,7 @@ export function ParticlePortrait() {
         trail={.42} onFrame={drawPortrait} />
       <div ref={face} className="portrait-pose">
         <div className="portrait-art">
-          <img src={avatar} alt="" draggable="false" fetchPriority="high"
-            onLoad={(e) => { particles.current = createPortrait(e.currentTarget, overlay.current!); }} />
+          <img ref={photo} src={avatar} alt="" draggable="false" fetchPriority="high" />
           <canvas ref={overlay} className="portrait-flecks" />
           <svg className="rays" viewBox="0 0 54 54" fill="none" stroke="currentColor" strokeWidth="5" strokeLinecap="round">
             <path d="M46 23 Q43 13 44 4 M30 32 Q21 18 10 14 M24 48 Q14 44 5 45" />

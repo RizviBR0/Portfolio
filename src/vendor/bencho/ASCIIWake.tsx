@@ -90,7 +90,6 @@ export function ASCIIWake({
       raf: 0, ratio: 1,
       // Only the portrait scatters. Each dot keeps its initial direction on the way back.
       dx: new Float32Array(0), dy: new Float32Array(0),
-      x: 0, y: 0,
     };
 
     /* the grid for a character size, cut to the shape */
@@ -259,8 +258,12 @@ export function ASCIIWake({
       // A tap can end between two frames. Give the portrait a short impulse
       // at the contact point, while the ring travels only through the print.
       const pressed = s.rings.some((r) => r.t < .12);
-      return onFrame?.({ x: s.x, y: s.y, spread: pressed ? 1.16 : Number(s.inside),
-        hovering: s.inside && !s.touch, dt });
+      // Each fragment eases independently, so a fast pointer jump should
+      // never activate the untouched area between the two positions.
+      return onFrame?.({
+        x: s.hx * 2 / W - 1, y: s.hy * 2 / H - 1,
+        spread: pressed || s.inside ? 1 : 0, hovering: s.inside && !s.touch, dt,
+      });
     }
 
     /* the loop runs only while the wake is warm or the hand is moving */
@@ -289,19 +292,11 @@ export function ASCIIWake({
         /* the lean follows the hand in and out */
         const target = s.inside ? 1 : 0;
         s.near += (target - s.near) * (1 - Math.pow(0.004, dt));
-        // Collapse at the last pointer position, without sweeping back across the face.
-        const x = s.inside ? (s.hx - W / 2) / (W / 2) : s.x;
-        const y = s.inside ? (s.hy - H / 2) / (H / 2) : s.y;
-        const follow = 1 - Math.exp(-dt * 60);
-        s.x += (x - s.x) * follow;
-        s.y += (y - s.y) * follow;
         s.tick += dt;
         if (s.tick > 0.07) { s.tick = 0; s.deal++; }
-        const still = warm === 0 && !s.rings.length && Math.max(
-          Math.abs(s.near - target), Math.abs(s.x - x), Math.abs(s.y - y),
-        ) < 0.004;
-        if (still) { s.near = target; s.x = x; s.y = y; }
-        // Let lifted particles drift without redrawing a settled halftone.
+        const still = warm === 0 && !s.rings.length && Math.abs(s.near - target) < 0.004;
+        if (still) s.near = target;
+        // Let lifted pieces settle without redrawing a settled halftone.
         if (!still || !settled) paint();
         settled = still;
         const floating = updatePortrait(dt);
@@ -323,8 +318,6 @@ export function ASCIIWake({
       const { x, y } = where(e);
       if (Number.isNaN(s.lx)) {
         s.lx = x; s.ly = y;
-        s.x = x * 2 / W - 1;
-        s.y = y * 2 / H - 1;
       }
       const d = Math.hypot(x - s.lx, y - s.ly);
       const n = Math.max(1, Math.ceil(d / (rad / 3)));
@@ -358,7 +351,7 @@ export function ASCIIWake({
       s.rings = [];
       s.inside = false;
       s.lx = NaN;
-      s.x = s.y = s.near = 0;
+      s.near = 0;
       build();
       paint();
       updatePortrait(0);

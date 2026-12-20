@@ -4,22 +4,33 @@ import { ImageViewer } from "./Gallery";
 import { useGallery } from "../utils/useGallery";
 import { Reveal } from "./Reveal";
 import type { GalleryItem } from "../types/project";
+import habitTracker from "../assets/projects/12.webp";
+import cloudHosting from "../assets/projects/4.webp";
+import healthCoaching from "../assets/projects/6.webp";
+import timeTracking from "../assets/projects/16.webp";
+import restaurantMenu from "../assets/projects/7.webp";
+import fileManager from "../assets/projects/14.webp";
+import videoTestimonials from "../assets/projects/3.webp";
+import blueHabitTracker from "../assets/projects/15.webp";
+import websiteBuilder from "../assets/projects/13.webp";
+import woffSpace from "../assets/projects/9.webp";
+import bookmarkManager from "../assets/projects/11.webp";
+import vpnSubscription from "../assets/projects/17.webp";
 
-const assets = import.meta.glob<string>("../assets/projects/*.webp", { eager: true, import: "default" });
 const studies: GalleryItem[] = [
-  [12, "Habit tracker"],
-  [4, "Cloud hosting"],
-  [6, "Health coaching"],
-  [16, "Time tracking"],
-  [7, "Restaurant menu"],
-  [14, "File manager"],
-  [3, "Video testimonials"],
-  [15, "Habit tracker in blue"],
-  [13, "Website builder"],
-  [9, "Woff Space, early concept"],
-  [11, "Bookmark manager"],
-  [17, "VPN subscription"],
-].map(([id, name]) => ({ src: assets[`../assets/projects/${id}.webp`], alt: String(name) }));
+  { src: habitTracker, alt: "Habit tracker" },
+  { src: cloudHosting, alt: "Cloud hosting" },
+  { src: healthCoaching, alt: "Health coaching" },
+  { src: timeTracking, alt: "Time tracking" },
+  { src: restaurantMenu, alt: "Restaurant menu" },
+  { src: fileManager, alt: "File manager" },
+  { src: videoTestimonials, alt: "Video testimonials" },
+  { src: blueHabitTracker, alt: "Habit tracker in blue" },
+  { src: websiteBuilder, alt: "Website builder" },
+  { src: woffSpace, alt: "Woff Space, early concept" },
+  { src: bookmarkManager, alt: "Bookmark manager" },
+  { src: vpnSubscription, alt: "VPN subscription" },
+];
 
 export function DesignArchive() {
   const gallery = useGallery(studies);

@@ -1,4 +1,5 @@
-import { ArrowUpRight } from "lucide-react";
+import { useState } from "react";
+import { ArrowUpRight, MoonStar, Sun } from "lucide-react";
 import { profileLinks } from "../data/siteData";
 import { AnimatedMark } from "./AnimatedMark";
 import { turnTheme, warmTheme } from "../vendor/liquid-glass/theme";
@@ -14,13 +15,23 @@ export function Wordmark({ animated = false }: { animated?: boolean }) {
 
 export function Navbar() {
   const home = window.location.pathname === "/" ? "" : "/";
+  const [icon, setIcon] = useState(document.documentElement.dataset.theme);
   return (
     <header className="masthead">
       <Wordmark animated />
       <nav aria-label="Main">
         <button type="button" className="theme-toggle" aria-label="Toggle theme" title="Toggle theme"
           onPointerEnter={warmTheme} onFocus={warmTheme} onPointerDown={warmTheme}
-          onClick={(event) => turnTheme(document.documentElement.dataset.theme === "dark" ? "light" : "dark", event.currentTarget)} />
+          data-icon={icon} aria-pressed={icon === "dark"}
+          onClick={(event) => {
+            const next = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+            // Start the icon during the sweep's lead-in, before the page changes.
+            setIcon(next);
+            turnTheme(next, event.currentTarget);
+          }}>
+          <Sun className="theme-icon theme-sun" strokeWidth={1.85} aria-hidden />
+          <MoonStar className="theme-icon theme-moon" strokeWidth={1.85} aria-hidden />
+        </button>
         <a href={home + "#projects"}>Work</a>
         <a href={home + "#about"}>About</a>
         <a className="ink-button" href={profileLinks.resume} target="_blank" rel="noreferrer">

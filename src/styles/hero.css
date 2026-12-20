@@ -66,8 +66,6 @@
 
 .profile-card {
   --card-padding: clamp(21px, 2.22vw, 34px);
-  --stock: #ffcf48;
-  --print: #ef461d;
   width: 100%;
   min-width: 0;
   grid-column: 2;
@@ -78,8 +76,7 @@
   flex-direction: column;
   container-type: inline-size;
   align-self: start;
-  background-color: var(--stock);
-  transition: background-color .42s var(--ease);
+  background-color: #ffcf48;
   aspect-ratio: 4 / 5;
   border-radius: 22px;
   overflow: clip;
@@ -89,9 +86,6 @@
   --focus: var(--ink);
   animation: appear .78s var(--ease) backwards;
 }
-.profile-card[data-edition="Bluebell"] { --stock: #aebffb; --print: #3430cc; }
-.profile-card[data-edition="Rose"] { --stock: #ffb7d5; --print: #d91557; }
-.profile-card[data-edition="Mint"] { --stock: #9ee3c2; --print: #03775e; }
 .profile-card::after {
   content: "";
   position: absolute;
@@ -111,6 +105,24 @@
   mix-blend-mode: multiply;
 }
 .identity, .card-tools, .card-actions { position: relative; z-index: 1; }
+.card-scene {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+}
+.card-print {
+  position: absolute;
+  bottom: 0;
+  left: calc(-1 * var(--card-padding));
+  width: calc(100% + 2 * var(--card-padding));
+  height: calc(100% + var(--card-padding));
+  z-index: -1;
+  pointer-events: none;
+  animation: ink-in .45s var(--ease) backwards;
+}
+@keyframes ink-in { from { opacity: 0; } }
 .card-tools, .card-actions { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
 .availability {
   color: white;
@@ -143,11 +155,12 @@
   margin-inline: calc(-1 * var(--card-padding));
 }
 .portrait .asc {
-  --fill-on: var(--print);
+  --fill-on: var(--ink);
   position: absolute;
-  width: min(100%, 446px);
+  width: 100%;
   max-height: 100%;
-  mask-image: linear-gradient(transparent, #000 12% 86%, transparent 99%);
+  opacity: .22;
+  mask-image: linear-gradient(transparent, #000 18% 80%, transparent);
   animation: appear .55s var(--ease) backwards;
 }
 .portrait-pose {
@@ -171,7 +184,7 @@
   top: 50%;
   left: 50%;
   translate: -50% -50%;
-  width: 120%;
+  width: 130%;
   max-width: none;
 }
 .rays {
@@ -247,7 +260,8 @@
   .intro { padding: clamp(52px, 11.5vw, 72px) 0 35px; }
   .intro h1 { font-size: min(13.6vw, 82px); line-height: .99; }
   .intro > p { font-size: clamp(16px, 3.5vw, 19px); margin-top: 24px; text-wrap: pretty; }
-  .profile-card { --card-padding: min(6.6%, 32px); grid-area: auto; aspect-ratio: 4 / 5; min-height: 390px; max-height: 540px; }
+  /* The inset and its inverse inside the scene must resolve to the same length. */
+  .profile-card { --card-padding: min(6vw - 2px, 32px); grid-area: auto; aspect-ratio: 4 / 5; min-height: 390px; max-height: 540px; }
   .wordmark { font-size: clamp(18px,4.6vw,23px); gap: 6px; }
   .brand-mark { width: clamp(27px,7vw,33px); }
   .masthead nav { gap: 0; }

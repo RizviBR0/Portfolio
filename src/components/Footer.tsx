@@ -4,6 +4,7 @@ import { email, profileLinks } from "../data/siteData";
 import { CopyEmail } from "./Contact";
 import { Reveal } from "./Reveal";
 import { Wordmark } from "./Navbar";
+import { CardPrint } from "./CardPrint";
 
 const dhakaTime = new Intl.DateTimeFormat("en-US", {
   timeZone: "Asia/Dhaka", hour: "numeric", minute: "2-digit",
@@ -85,6 +86,7 @@ export function Footer() {
   return (
     <footer id="contact">
       <div className="outro">
+        <CardPrint footer />
         <Reveal><h2>Let’s work <em>together.</em></h2></Reveal>
         <div className="email-line"><a href={profileLinks.email}>{email}</a><CopyEmail /></div>
         <div className="socials">
@@ -95,7 +97,7 @@ export function Footer() {
         </div>
       </div>
       <div className="colophon">
-        <Wordmark />
+        <Wordmark animated />
         <LocalTime />
         <a className="text-link" href="#top">Back to top <ArrowUp size={16} aria-hidden /></a>
       </div>

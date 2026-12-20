@@ -37,7 +37,8 @@ export type WakeFrame = {
   x: number;
   y: number;
   spread: number;
-  pulse: number;
+  hovering: boolean;
+  dt: number;
 };
 
 type WakeProps = {
@@ -48,7 +49,7 @@ type WakeProps = {
   pull?: number;
   shape?: typeof cube;
   scatter?: boolean;
-  onFrame?: (g: CanvasRenderingContext2D, frame: WakeFrame) => void;
+  onFrame?: (frame: WakeFrame) => boolean | undefined;
 };
 
 export function ASCIIWake({
@@ -82,14 +83,14 @@ export function ASCIIWake({
       mask: new Float32Array(0),
       /* the hand: where it is, where it was last stamped, and how
          present it is (for the lean, which follows it out) */
-      hx: -999, hy: -999, lx: NaN, ly: NaN, near: 0, inside: false,
+      hx: -999, hy: -999, lx: NaN, ly: NaN, near: 0, inside: false, touch: false,
       /* rings going out from presses */
       rings: [] as { x: number; y: number; t: number }[],
       deal: 0, tick: 0,
       raf: 0, ratio: 1,
       // Only the portrait scatters. Each dot keeps its initial direction on the way back.
       dx: new Float32Array(0), dy: new Float32Array(0),
-      spread: 0, x: 0, y: 0,
+      x: 0, y: 0,
     };
 
     /* the grid for a character size, cut to the shape */
@@ -189,7 +190,6 @@ export function ASCIIWake({
         const e = 1 - Math.pow(1 - p, 3);
         return { x: r.x, y: r.y, R: 8 + e * 260, amp: 0.6 * (1 - p) * (1 - p) * Math.min(1, p * 6) };
       });
-      const pulse = Math.max(0, ...rings.map((r) => r.amp));
       g.beginPath();
       for (let j = 0; j < s.rows; j++) {
         const y = s.oy + (j + 0.5) * s.ch;
@@ -252,17 +252,29 @@ export function ASCIIWake({
         }
       }
       g.fill();
-      onFrame?.(g, { x: s.x, y: s.y, spread: s.spread, pulse });
       g.globalAlpha = 1;
+    }
+
+    function updatePortrait(dt: number) {
+      // A tap can end between two frames. Give the portrait a short impulse
+      // at the contact point, while the ring travels only through the print.
+      const pressed = s.rings.some((r) => r.t < .12);
+      return onFrame?.({ x: s.x, y: s.y, spread: pressed ? 1.16 : Number(s.inside),
+        hovering: s.inside && !s.touch, dt });
     }
 
     /* the loop runs only while the wake is warm or the hand is moving */
     function run() {
       if (s.raf || reduce.matches) return;
       let prev = performance.now();
+      let settled = false;
       const step = (time: number) => {
         const dt = clamp((time - prev) / 1000, 0, .05);
         prev = time;
+        if (!dt) {
+          s.raf = requestAnimationFrame(step);
+          return;
+        }
         /* the cooling: the same fraction off every cell, so a trail
            of seconds T is down to a twentieth after T */
         const keep = Math.exp((-dt * 3) / Math.max(0.1, trail));
@@ -280,21 +292,20 @@ export function ASCIIWake({
         // Collapse at the last pointer position, without sweeping back across the face.
         const x = s.inside ? (s.hx - W / 2) / (W / 2) : s.x;
         const y = s.inside ? (s.hy - H / 2) / (H / 2) : s.y;
-        const spread = scatter ? target : 0;
-        const follow = 1 - Math.exp(-dt * 38);
+        const follow = 1 - Math.exp(-dt * 60);
         s.x += (x - s.x) * follow;
         s.y += (y - s.y) * follow;
-        // Keep one reversible playhead, so a quick change of direction never
-        // restarts the portrait from an endpoint. Give the return a little longer.
-        s.spread += clamp(spread - s.spread, -dt / .36, dt / .18);
         s.tick += dt;
         if (s.tick > 0.07) { s.tick = 0; s.deal++; }
         const still = warm === 0 && !s.rings.length && Math.max(
-          Math.abs(s.near - target), Math.abs(s.spread - spread), Math.abs(s.x - x), Math.abs(s.y - y),
+          Math.abs(s.near - target), Math.abs(s.x - x), Math.abs(s.y - y),
         ) < 0.004;
-        if (still) { s.near = target; s.spread = spread; s.x = x; s.y = y; }
-        paint();
-        s.raf = still ? 0 : requestAnimationFrame(step);
+        if (still) { s.near = target; s.x = x; s.y = y; }
+        // Let lifted particles drift without redrawing a settled halftone.
+        if (!still || !settled) paint();
+        settled = still;
+        const floating = updatePortrait(dt);
+        s.raf = still && !floating ? 0 : requestAnimationFrame(step);
       };
       s.raf = requestAnimationFrame(step);
     }
@@ -323,6 +334,7 @@ export function ASCIIWake({
       }
       s.lx = x; s.ly = y; s.hx = x; s.hy = y;
       s.inside = true;
+      s.touch = e.pointerType === "touch";
       run();
     }
 
@@ -336,7 +348,6 @@ export function ASCIIWake({
     function press(e: PointerEvent) {
       if (reduce.matches || !e.isPrimary || e.button !== 0) return;
       move(e);
-      if (scatter) return;
       s.rings.push({ ...where(e), t: 0 });
       if (s.rings.length > 4) s.rings.shift();
     }
@@ -347,9 +358,10 @@ export function ASCIIWake({
       s.rings = [];
       s.inside = false;
       s.lx = NaN;
-      s.x = s.y = s.near = s.spread = 0;
+      s.x = s.y = s.near = 0;
       build();
       paint();
+      updatePortrait(0);
     }
 
     reset();

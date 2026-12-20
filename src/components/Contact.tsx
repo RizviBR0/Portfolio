@@ -7,11 +7,12 @@ import { email, profileLinks } from "../data/siteData";
 
 const GlassButton = lazy(() => import("../vendor/liquid-glass/glass-button"));
 
-export function GlassControl({ label, children, className, onClick }: {
+export function GlassControl({ label, children, className, onClick, tint = .12 }: {
   label: string;
   children: ReactNode;
   className: string;
   onClick: () => void;
+  tint?: number;
 }) {
   const reduced = useReducedMotion();
   const props = { "aria-label": label, title: label, onClick, className: "glass-control " + className };
@@ -19,7 +20,7 @@ export function GlassControl({ label, children, className, onClick }: {
   if (reduced) return fallback;
   return (
     <Suspense fallback={fallback}>
-      <GlassButton {...props} pull={false} tint={0.12} tempo="quick">{children}</GlassButton>
+      <GlassButton {...props} pull={false} tint={tint} tempo="quick">{children}</GlassButton>
     </Suspense>
   );
 }

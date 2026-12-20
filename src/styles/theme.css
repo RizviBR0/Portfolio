@@ -1,21 +1,43 @@
 .theme-toggle {
-  width: 32px;
-  height: 32px;
+  width: 40px;
+  height: 40px;
   flex: none;
-  border-radius: 50%;
   display: grid;
   place-items: center;
-  color: var(--muted);
+  border: 1px solid var(--rule);
+  border-radius: 9px;
+  color: var(--ink);
 }
-.theme-toggle::before {
-  content: "";
-  width: 16px;
-  height: 16px;
-  background: currentColor;
-  mask: url("../vendor/liquid-glass/sun.svg") center / contain no-repeat;
+.theme-icon {
+  grid-area: 1 / 1;
+  width: 20px;
+  height: 20px;
+  transition: transform .48s .08s cubic-bezier(.2,.85,.3,1.18), opacity .22s .08s,
+    rotate .32s var(--ease), scale .2s var(--ease);
 }
-.theme-toggle:hover, .theme-toggle:focus-visible { color: var(--ink); background-color: var(--rule); }
-:root[data-theme="dark"] .theme-toggle::before { mask-image: url("../vendor/liquid-glass/moon.svg"); }
+.theme-toggle[data-icon="dark"] .theme-sun,
+.theme-toggle:not([data-icon="dark"]) .theme-moon {
+  opacity: 0;
+  transform: translateY(4px) rotate(-85deg) scale(.35);
+  transition: transform .24s ease-in, opacity .16s ease-in;
+}
+.theme-toggle:not([data-icon="dark"]) .theme-moon {
+  transform: translateY(-4px) rotate(60deg) scale(.35);
+}
+@media (hover: hover) and (pointer: fine) {
+  .theme-toggle:hover { background: #fff9; }
+  [data-theme="dark"] .theme-toggle:hover { background: #38353b; }
+  .theme-toggle:hover .theme-sun { rotate: 24deg; }
+  .theme-toggle:hover .theme-moon { rotate: -12deg; }
+}
+.theme-toggle:active .theme-icon { scale: .85; }
+@media (max-width: 760px) {
+  .theme-toggle { width: 36px; height: 36px; margin-right: 4px; }
+  .theme-icon { width: 18px; height: 18px; }
+}
+@media (max-width: 440px) {
+  .theme-toggle { width: 33px; height: 33px; }
+}
 :root[data-theme="dark"] {
   --paper: #171619;
   --ink: #faf6f3;
@@ -43,8 +65,9 @@
 .profile-card, .round-arrow, .outro .email-line, .skip-link { --ink: #0b0a0b; }
 .skip-link { color: var(--ink); }
 @media (min-width: 761px) and (max-width: 850px) {
-  .masthead nav a { padding-inline: 7px; }
-  .masthead .wordmark { font-size: 18px; }
+  .masthead nav a { padding-inline: 5px; }
+  .masthead .wordmark { font-size: 17px; }
+  .masthead .brand-mark { width: 24px; }
 }
 @media (max-width: 510px) {
   .masthead nav a { padding-inline: 5px; font-size: 13px; }
@@ -52,11 +75,11 @@
   .masthead .wordmark { font-size: 16px; gap: 4px; }
   .masthead .brand-mark { width: 24px; }
 }
-@media (max-width: 401px) {
+@media (max-width: 415px) {
   .masthead nav .ink-button svg { display: none; }
   .masthead .wordmark { font-size: 15px; }
 }
-@media (max-width: 379px) {
+@media (max-width: 387px) {
   .masthead .wordmark { font-size: 0; gap: 0; }
   .masthead .brand-mark { width: 29px; }
 }

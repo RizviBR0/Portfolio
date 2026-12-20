@@ -1,5 +1,5 @@
-import { useRef, useState } from "react";
-import { ArrowLeft, ArrowRight } from "lucide-react";
+import { ArrowLeft, ArrowRight, Pause, Play } from "lucide-react";
+import { useMarquee } from "../utils/useMarquee";
 import { ImageViewer } from "./Gallery";
 import { useGallery } from "../utils/useGallery";
 import { Reveal } from "./Reveal";
@@ -23,41 +23,33 @@ const studies: GalleryItem[] = [
 
 export function DesignArchive() {
   const gallery = useGallery(studies);
-  const [edges, setEdges] = useState({ start: true, end: false });
-  const track = useRef<HTMLDivElement>(null);
-
-  function scroll(direction: number) {
-    const row = track.current;
-    if (!row) return;
-    const step = row.children[1].getBoundingClientRect().left - row.children[0].getBoundingClientRect().left;
-    row.scrollBy({ left: direction * step });
-  }
+  const { track, paused, toggle, advance } = useMarquee();
 
   return (
     <section className="archive" id="designs" aria-labelledby="archive-title">
       <div className="archive-heading">
         <Reveal><h2 id="archive-title">Design <em>archive</em></h2></Reveal>
         <div className="gallery-controls">
-          <button type="button" disabled={edges.start} onClick={() => scroll(-1)} aria-label="Previous designs">
+          <button type="button" onClick={toggle} aria-label={paused ? "Play design marquee" : "Pause design marquee"}>
+            {paused ? <Play size={16} fill="currentColor" aria-hidden /> : <Pause size={16} fill="currentColor" aria-hidden />}
+          </button>
+          <button type="button" onClick={() => advance.current(-1)} aria-label="Previous designs">
             <ArrowLeft size={21} aria-hidden />
           </button>
-          <button type="button" disabled={edges.end} onClick={() => scroll(1)} aria-label="Next designs">
+          <button type="button" onClick={() => advance.current(1)} aria-label="Next designs">
             <ArrowRight size={21} aria-hidden />
           </button>
         </div>
       </div>
-      <div ref={track} className="study-strip" onScroll={(e) => {
-        const { scrollLeft, scrollWidth, clientWidth } = e.currentTarget;
-        const start = scrollLeft < 1;
-        const end = scrollLeft + clientWidth >= scrollWidth - 1;
-        if (start !== edges.start || end !== edges.end) setEdges({ start, end });
-      }}>
-        {studies.map(({ src, alt }, i) => (
-          <button type="button" key={src} aria-label={`View ${alt}`} aria-haspopup="dialog"
-            onClick={() => gallery.show(i)}>
-            <img src={src} alt={alt} loading="lazy" />
-          </button>
-        ))}
+      <div className="study-window">
+        <div ref={track} className="study-strip">
+          {studies.map(({ src, alt }, i) => (
+            <button type="button" key={src} aria-label={`View ${alt}`} aria-haspopup="dialog"
+              onClick={() => gallery.show(i)}>
+              <img src={src} alt={alt} loading="lazy" draggable="false" />
+            </button>
+          ))}
+        </div>
       </div>
       <ImageViewer gallery={gallery} title="Design archive" caption={gallery.current.alt} />
     </section>

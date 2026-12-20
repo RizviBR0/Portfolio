@@ -1,33 +1,29 @@
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { Shuffle } from "lucide-react";
 import { Navbar } from "./Navbar";
+import { CardPrint } from "./CardPrint";
 import { ParticlePortrait } from "./ParticlePortrait";
 import { ContactButton, CopyEmail, GlassControl } from "./Contact";
 import { profileLinks } from "../data/siteData";
 
-const editions = ["Mango", "Bluebell", "Rose", "Mint"];
-
 function ProfileCard() {
-  const [turn, setTurn] = useState(0);
-  const edition = editions[turn % editions.length];
+  const shuffle = useRef<(() => string) | null>(null);
+  const [announcement, setAnnouncement] = useState("");
 
   return (
-    <section className="profile-card" aria-label="Contact Sabbir" data-edition={edition}
-      onTransitionEnd={(event) => {
-        if (event.target !== event.currentTarget || event.propertyName !== "background-color") return;
-        event.currentTarget.querySelectorAll("[data-glass-host]").forEach((host) => {
-          host.dispatchEvent(new Event("glass-measure"));
-        });
-      }}>
-      <div className="card-tools">
-        <span className="availability">Available for work</span>
-        <GlassControl className="glass-shuffle" label="Shuffle card colors"
-          onClick={() => setTurn((value) => value + 1)}>
-          <Shuffle size={18} aria-hidden />
-        </GlassControl>
-        <span className="sr-only" role="status">{edition} card</span>
+    <section className="profile-card" aria-label="Contact Sabbir">
+      <div className="card-scene">
+        <CardPrint shuffleRef={shuffle} />
+        <div className="card-tools">
+          <span className="availability">Available for work</span>
+          <GlassControl className="glass-shuffle" label="Shuffle card colors" tint={.45}
+            onClick={() => { if (shuffle.current) setAnnouncement(shuffle.current() + " card"); }}>
+            <Shuffle size={18} aria-hidden />
+          </GlassControl>
+          <span className="sr-only" role="status">{announcement}</span>
+        </div>
+        <ParticlePortrait />
       </div>
-      <ParticlePortrait key={edition} />
       <div className="identity">
         <h2>Sabbir Rizvi</h2>
         <p>Product Engineer</p>

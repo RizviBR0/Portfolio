@@ -36,6 +36,9 @@ The profile card uses the [Liquid Glass button](https://liquidglass.onemorethink
 [Bencho’s ASCII wake](https://bencho.dev/licence) supplies the interactive halftone in
 `src/components/ParticlePortrait.tsx`. The original cube is the default when rendering
 `<ASCIIWake />`. The portrait uses the dots palette and a flower-shaped mask.
+`src/components/portraitParticles.ts` samples the avatar and animates the flecks under
+the pointer. `src/components/CardPrint.tsx` draws the moving contours behind it.
+The four color palettes in `CardPrint.tsx` blend automatically every six seconds.
 [BoardUI](https://www.boardui.com/) accordions display the expandable project and career entries.
 Component sources and licenses are in `src/vendor/`. The glass controls fall back to standard
 buttons for reduced motion or unavailable WebGL. Linquo loads when a visitor selects Live chat.

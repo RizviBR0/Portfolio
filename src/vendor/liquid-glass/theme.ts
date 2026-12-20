@@ -77,7 +77,12 @@ export function setTheme(t: Theme) {
   // middle of the turn's own task what the frame does anyway.
   const swap = new ResizeObserver(() => {
     swap.disconnect()
-    for (const a of document.getAnimations()) if (a instanceof CSSTransition) a.finish()
+    for (const a of document.getAnimations()) {
+      if (!(a instanceof CSSTransition)) continue
+      // Let the sun and moon finish their handoff when the page switches immediately.
+      if (a.effect instanceof KeyframeEffect && a.effect.target?.matches('.theme-icon')) continue
+      a.finish()
+    }
   })
   swap.observe(document.documentElement)
 }

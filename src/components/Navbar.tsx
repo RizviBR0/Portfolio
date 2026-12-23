@@ -34,6 +34,7 @@ export function Navbar() {
         </button>
         <a href={home + "#projects"}>Work</a>
         <a href={home + "#about"}>About</a>
+        <a href="/blog" aria-current={window.location.pathname.startsWith("/blog") ? "location" : undefined}>Blog</a>
         <a className="ink-button" href={profileLinks.resume} target="_blank" rel="noreferrer">
           Resume <ArrowUpRight size={16} aria-hidden />
         </a>

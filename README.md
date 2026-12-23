@@ -19,6 +19,8 @@ and creates `dist/`. Use `npm run preview` to test the production build.
 | Page | Path |
 | --- | --- |
 | Home | `/` |
+| Blog | `/blog` |
+| Individual articles | `/blog/<slug>` |
 | Arohon | `/projects/arohon` |
 | Loome | `/projects/loome` |
 | Woff Space | `/projects/woff-space` |
@@ -28,7 +30,15 @@ and creates `dist/`. Use `npm run preview` to test the production build.
 - Update contact links, positions and certificates in `src/data/siteData.ts`.
 - Choose the work in the design archive in `src/components/DesignArchive.tsx`.
 - Edit the page title, sharing metadata, structured data and JavaScript-free summary in each page’s `index.html`.
-- When adding a case study, add its HTML file, `vercel.json` rewrite, home links and `public/sitemap.xml` entry. Vite reads the same routes for development, production and preview.
+- When adding a case study, add its HTML file, `vercel.json` rewrite, home links and modification date in `scripts/blog.tsx`. Vite reads the same routes for development, production and preview.
+
+## Writing a blog post
+
+1. Add a post in `src/data/blog.ts`. Set its publication date, a unique slug, two related slugs and a cover name from `scripts/covers.ts`. The first item is featured. The first three appear on the homepage.
+2. Write `content/blog/<slug>.md` with an opening paragraph and unique, plain-text `##` headings. The title and contents list are generated. Use only trusted local Markdown, as the renderer supports embedded HTML.
+3. After a substantial edit, set `updated` to the modification date. Run `npm run build` and commit the regenerated `public/sitemap.xml` with the content.
+
+The Vite plugin renders article HTML and metadata before bundling. It also generates the PNG covers from the portfolio mark and original SVG illustrations. The generated `blog/*.html` and `public/blog-art/` files are ignored by Git. Edit their sources instead. Vercel serves each article using `cleanUrls`. The full text, citations and related links work without JavaScript.
 
 ## Components and media
 

@@ -3,6 +3,7 @@ import { HeroSection } from "./components/HeroSection";
 import { ProjectsSection } from "./components/ProjectsSection";
 import { AboutSection } from "./components/AboutSection";
 import { DesignArchive } from "./components/DesignArchive";
+import { WritingSection } from "./components/WritingSection";
 import { Footer } from "./components/Footer";
 import { Navbar } from "./components/Navbar";
 import { ProjectCaseStudy } from "./components/ProjectCaseStudy";
@@ -18,6 +19,7 @@ function Content() {
         <ProjectsSection />
         <AboutSection />
         <DesignArchive />
+        <WritingSection />
       </>
     );
   }

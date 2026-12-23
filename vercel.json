@@ -2,6 +2,7 @@
   "cleanUrls": true,
   "trailingSlash": false,
   "rewrites": [
+    { "source": "/blog", "destination": "/blog/index.html" },
     { "source": "/projects/arohon", "destination": "/projects/arohon/index.html" },
     { "source": "/projects/loome", "destination": "/projects/loome/index.html" },
     { "source": "/projects/woff-space", "destination": "/projects/woff-space/index.html" },

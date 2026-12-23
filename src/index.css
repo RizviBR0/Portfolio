@@ -4,6 +4,7 @@
 @import "./styles/contact.css";
 @import "./styles/case.css";
 @import "./styles/theme.css";
+@import "./styles/blog.css";
 @custom-variant dark (&:where([data-theme=dark], [data-theme=dark] *));
 
 @font-face {

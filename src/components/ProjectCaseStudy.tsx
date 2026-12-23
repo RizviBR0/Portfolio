@@ -37,12 +37,13 @@ export function ProjectCaseStudy({ project }: { project: ProjectItem }) {
             </a>}
           </div>
         </header>
-        <Gallery items={project.gallery} title={project.name + " screenshots"} mobile={project.slug === "arohon"} />
+        <Gallery items={project.gallery} title={project.name + " gallery"} mobile={project.slug === "arohon"} />
         <div className="case-notes">
           <dl>
             <dt>My role</dt><dd>{project.role}</dd>
-            <dt>Started</dt><dd>{project.since}</dd>
-            <dt>Built with</dt><dd>{project.stack.join(", ")}</dd>
+            {project.focus && <><dt>My focus</dt><dd>{project.focus}</dd></>}
+            {project.since && <><dt>Started</dt><dd>{project.since}</dd></>}
+            {project.stack && <><dt>Built with</dt><dd>{project.stack.join(", ")}</dd></>}
           </dl>
           <div>
             {project.story.map(({ title, text }) => (

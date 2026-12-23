@@ -1,22 +1,60 @@
-import { ArrowUpRight, ArrowRight } from "lucide-react";
+import { ArrowUpRight, ArrowRight, BookOpen, Video } from "lucide-react";
 import { Accordion, AccordionItem } from "../vendor/boardui/accordion";
 import { projects, campusProjects } from "../data/projectsData";
 import { Reveal } from "./Reveal";
 import type { ProjectItem } from "../types/project";
+import amelia from "../assets/sites/flexpoint-amelia.jpg";
+import selliumLogo from "../assets/sites/sellium-mark.png";
+
+function TileArt({ project }: { project: ProjectItem }) {
+  switch (project.slug) {
+    case "arohon":
+      return (
+        <div className="screens">
+          {project.gallery.slice(0, 2).map(({ src }) => (
+            <div className="phone" key={src}><img src={src} alt="" loading="lazy" /></div>
+          ))}
+        </div>
+      );
+    case "flexpoint":
+      return (
+        <div className="creator-store">
+          <img src={amelia} alt="" loading="lazy" />
+          <div className="creator-offer">
+            <Video /><div>1:1 coaching<small>30 min call</small></div>
+          </div>
+          <div className="creator-offer">
+            <BookOpen /><div>Study guide<small>PDF download</small></div>
+          </div>
+        </div>
+      );
+    case "linquo":
+      return (
+        <>
+          <div className="inbox-preview"><img src={project.gallery[0].src} alt="" loading="lazy" /></div>
+          <div className="inbox-message">
+            <span>R</span>
+            <div><strong>Rafi Ahmed</strong>Do you ship to Canada?</div>
+          </div>
+        </>
+      );
+    case "sellium":
+      return (
+        <div className="shopping-bag">
+          <div className="bag-handle" />
+          <div className="bag-front"><img src={selliumLogo} alt="" loading="lazy" /></div>
+        </div>
+      );
+    default:
+      return <img src={project.gallery[0].src} alt="" loading="lazy" />;
+  }
+}
 
 function ProjectTile({ project }: { project: ProjectItem }) {
   return (
     <a className={`project-tile ${project.slug}`} href={`/projects/${project.slug}`}>
       <div className="tile-art" aria-hidden="true">
-        {project.slug === "arohon" ? (
-          <div className="screens">
-            {project.gallery.slice(0, 2).map(({ src }) => (
-              <div className="phone" key={src}><img src={src} alt="" loading="lazy" /></div>
-            ))}
-          </div>
-        ) : (
-          <img src={project.gallery[0].src} alt="" loading="lazy" />
-        )}
+        <TileArt project={project} />
       </div>
       <div className="tile-caption">
         <div>
@@ -30,13 +68,14 @@ function ProjectTile({ project }: { project: ProjectItem }) {
 }
 
 export function ProjectsSection() {
-  const more = projects.slice(3);
+  const featured = projects.slice(0, 6);
+  const more = projects.slice(featured.length);
   return (
     <section className="work-section" id="projects" aria-labelledby="work-title">
       <Reveal><h2 id="work-title">Selected <em>work</em></h2></Reveal>
       <div className="work-grid">
-        {projects.slice(0, 3).map((project, i) => (
-          <Reveal key={project.slug} delay={i * 70}>
+        {featured.map((project, i) => (
+          <Reveal key={project.slug} delay={(i % 3) * 70}>
             <ProjectTile project={project} />
           </Reveal>
         ))}

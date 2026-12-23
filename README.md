@@ -24,6 +24,9 @@ and creates `dist/`. Use `npm run preview` to test the production build.
 | Arohon | `/projects/arohon` |
 | Loome | `/projects/loome` |
 | Woff Space | `/projects/woff-space` |
+| Flexpoint | `/projects/flexpoint` |
+| Linquo | `/projects/linquo` |
+| Sellium | `/projects/sellium` |
 | IdeaVault | `/projects/ideavault` |
 
 - Edit projects, case studies and gallery captions in `src/data/projectsData.ts`.
@@ -55,4 +58,8 @@ buttons for reduced motion or unavailable WebGL. Linquo loads when a visitor sel
 
 The Arohon screens come from its [Google Play listing](https://play.google.com/store/apps/details?id=com.arohon.customer).
 The cover and vehicle artwork come from [Arohon](https://arohon.co/). Figtree and Instrument Serif
-are served locally through Fontsource.
+are served locally through Fontsource. The previews in `src/assets/sites` show public
+screens from [Flexpoint](https://www.flexpoint.store/), [Linquo](https://www.linquo.app/)
+and [Sellium](https://www.sellium.store/). The creator profiles and sample conversation
+come from the respective products’ public demos. The Sellium dashboard, variants
+and orders images are mockups of the seller interface with fictional store data.

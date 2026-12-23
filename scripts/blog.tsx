@@ -192,7 +192,20 @@ function writeChanged(path: string, text: string) {
 export function generateBlog(routes: Map<string, string>) {
   const articles = posts.map(readPost);
   const pages = new Map([["/", "2026-12-23"]]);
-  for (const route of routes.keys()) if (route.startsWith("/projects/")) pages.set(route, "2026-12-20");
+  const projectDates: Record<string, string> = {
+    "/projects/arohon": "2026-12-20",
+    "/projects/loome": "2026-12-20",
+    "/projects/woff-space": "2026-12-20",
+    "/projects/ideavault": "2026-12-20",
+    "/projects/flexpoint": "2026-12-23",
+    "/projects/linquo": "2026-12-23",
+    "/projects/sellium": "2026-12-23",
+  };
+  for (const route of routes.keys()) {
+    if (!route.startsWith("/projects/")) continue;
+    if (!projectDates[route]) throw Error("Missing sitemap date for " + route);
+    pages.set(route, projectDates[route]);
+  }
   pages.set("/blog", articles.map(item => item.updated ?? item.published).sort().at(-1)!);
   mkdirSync("blog", { recursive: true });
   printCovers();

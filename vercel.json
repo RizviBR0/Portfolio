@@ -6,6 +6,9 @@
     { "source": "/projects/arohon", "destination": "/projects/arohon/index.html" },
     { "source": "/projects/loome", "destination": "/projects/loome/index.html" },
     { "source": "/projects/woff-space", "destination": "/projects/woff-space/index.html" },
+    { "source": "/projects/flexpoint", "destination": "/projects/flexpoint/index.html" },
+    { "source": "/projects/linquo", "destination": "/projects/linquo/index.html" },
+    { "source": "/projects/sellium", "destination": "/projects/sellium/index.html" },
     { "source": "/projects/ideavault", "destination": "/projects/ideavault/index.html" }
   ],
   "headers": [

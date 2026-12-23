@@ -11,9 +11,10 @@ export interface ProjectItem {
   githubLink?: string;
   stores?: { android: string; ios: string };
   role: string;
-  since: string;
+  focus?: string;
+  since?: string;
   summary: string;
-  stack: string[];
+  stack?: string[];
   story: { title: string; text: string }[];
   gallery: GalleryItem[];
 }

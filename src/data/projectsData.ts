@@ -1,4 +1,14 @@
 import type { ProjectItem } from "../types/project";
+import flexpoint from "../assets/sites/flexpoint.jpg";
+import flexpointMobile from "../assets/sites/flexpoint-mobile.jpg";
+import flexpointOffers from "../assets/sites/flexpoint-offers.jpg";
+import linquo from "../assets/sites/linquo.jpg";
+import linquoMobile from "../assets/sites/linquo-mobile.jpg";
+import linquoInbox from "../assets/sites/linquo-inbox.jpg";
+import selliumDashboard from "../assets/sites/sellium-dashboard.jpg";
+import selliumVariants from "../assets/sites/sellium-variants.jpg";
+import selliumOrders from "../assets/sites/sellium-orders.jpg";
+import selliumMobile from "../assets/sites/sellium-mobile.jpg";
 import booking from "../assets/arohon/5.jpg";
 import home from "../assets/arohon/3.jpg";
 import parcel from "../assets/arohon/4.jpg";
@@ -104,6 +114,93 @@ export const projects: ProjectItem[] = [
       { src: woff, alt: "The Woff Space home page with controls to start or join a room" },
       { src: room, alt: "Woff’s mobile file sharing and room entry screens" },
       { src: rooms, alt: "Light and dark versions of the Woff Space interface" },
+    ],
+  },
+  {
+    slug: "flexpoint",
+    name: "Flexpoint",
+    label: "Storefronts for creators",
+    link: "https://www.flexpoint.store/",
+    role: "Co-Founder, product design & development",
+    focus: "Storefronts, creator tools and checkout",
+    stack: ["React", "Next.js", "TypeScript", "Tailwind CSS", "Figma"],
+    summary: "I co-founded Flexpoint to help creators sell from a single link. I design and build the storefront, the tools creators use to set it up and the checkout their customers see.",
+    story: [
+      {
+        title: "One link, different kinds of work",
+        text: "A teacher might sell a workbook and offer an hour of coaching on the same page. I design the storefront so a visitor coming from a social profile can tell what they’ll get and what to do next, even on a small screen.",
+      },
+      {
+        title: "From setup to a live store",
+        text: "I work from the first wireframes in Figma through to the React components. I reuse those components in the setup flow and the creator dashboard so editing an offer feels familiar the second time around.",
+      },
+      {
+        title: "A checkout that fits the offer",
+        text: "With a digital guide, the next thing a buyer needs is the file. With a coaching session, they need a time that works. I build the steps around that difference, from choosing a slot or a download to seeing what happens after payment.",
+      },
+    ],
+    gallery: [
+      { src: flexpoint, alt: "Flexpoint’s storefront introduction for creators selling courses, downloads and bookings" },
+      { src: flexpointOffers, alt: "Booking a paid call and delivering a digital product on Flexpoint" },
+      { src: flexpointMobile, alt: "Flexpoint’s mobile landing page with the creator signup action" },
+    ],
+  },
+  {
+    slug: "linquo",
+    name: "Linquo",
+    label: "AI support and live chat",
+    link: "https://www.linquo.app/",
+    role: "Frontend integration",
+    focus: "Live chat, accessibility and loading performance",
+    stack: ["React", "TypeScript", "Linquo widget"],
+    summary: "Linquo brings AI answers and human support into one inbox. I integrated its live chat into this portfolio so you can ask about a project while you’re looking at it.",
+    story: [
+      {
+        title: "A conversation in context",
+        text: "If you have a question about a project, the Live chat button at the bottom of the page opens Linquo right here. On the team side, the inbox shows the conversation, the visitor’s details and which chats need a person to take over.",
+      },
+      {
+        title: "Loading chat on demand",
+        text: "I kept the chat script out of the initial page load. The first click loads the widget, and I wait for its launcher to appear before opening the conversation. Later clicks reopen the same widget.",
+      },
+      {
+        title: "A way in from the keyboard",
+        text: "I added a label to the chat launcher, gave the embedded window a title and made the launcher respond to Enter and Space. If the widget can’t start, I replace the loading message with a direct email link.",
+      },
+    ],
+    gallery: [
+      { src: linquoInbox, alt: "Linquo’s shared inbox with a customer conversation, AI reply and team handoff controls" },
+      { src: linquo, alt: "Linquo’s AI support and live chat overview on desktop" },
+      { src: linquoMobile, alt: "Linquo on mobile with the chat launcher in the lower corner" },
+    ],
+  },
+  {
+    slug: "sellium",
+    name: "Sellium",
+    label: "Multi-vendor marketplace",
+    link: "https://www.sellium.store/",
+    role: "Seller dashboard UX",
+    focus: "Product setup, inventory and order tracking",
+    summary: "Sellium gives each vendor a storefront and a dashboard to run it. I focused on the work behind the counter, from listing a shirt in five sizes to finding a paid order that still needs to ship.",
+    story: [
+      {
+        title: "What’s happening in my store?",
+        text: "I wanted sellers to see what customers see. The dashboard pairs a storefront preview with the store’s live status and domain. Below it, recent orders and top products give the sales totals some context. A seller can spot a popular item, then open the catalog to check its stock.",
+      },
+      {
+        title: "One size list for a whole collection",
+        text: "A seller listing ten shirts could end up typing the same five sizes ten times. I wanted them to do that work once. Sellers can save a size range as a template and select it for each shirt. They can also look up an existing SKU to fill in product details before setting the price and stock.",
+      },
+      {
+        title: "Paid and still waiting to ship",
+        text: "An order can be paid while the parcel is still on the packing table. That distinction shaped how I approached the orders screen. Separate payment and order filters let a seller find paid orders still in processing. When a buyer asks about a charge, the seller can search by transaction ID.",
+      },
+    ],
+    gallery: [
+      { src: selliumDashboard, alt: "Sellium dashboard mockup with a sample storefront, recent orders and top products" },
+      { src: selliumVariants, alt: "Variant template mockup with reusable sizes, colors and materials for a sample catalog" },
+      { src: selliumOrders, alt: "Orders mockup showing separate shipping and payment states for sample purchases" },
+      { src: selliumMobile, alt: "Sellium’s mobile login form and guidance for sellers working with a team" },
     ],
   },
   {

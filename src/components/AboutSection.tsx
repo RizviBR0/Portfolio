@@ -9,9 +9,9 @@ export function AboutSection() {
     <section id="about" className="about-section" aria-labelledby="about-title">
       <div className="bio">
         <Reveal><h2 id="about-title">A little <em>about me</em></h2></Reveal>
-        <p>I started in UI/UX design in 2018. I wanted to build the interactions I was drawing in Figma, so I learned to code.</p>
+        <p>I’m Sabbir Hossain Rizvi, a full-stack developer and product engineer. I started in UI/UX design in 2018. I wanted to build the interactions I was drawing in Figma, so I learned to code.</p>
         <p>These days I split my time between two products I co-founded. At Arohon, I work on rides and deliveries in Bangladesh. At Flexpoint, I build storefronts for creators.</p>
-        <p>I also take on contract work for SaaS products, mobile apps and AI integrations.</p>
+        <p>I take on freelance projects in web and mobile development, UI/UX, logo and brand design, and AI integration. <a href="/services" style={{textDecoration: "underline"}}>Explore my services</a></p>
         <a className="text-link" href={profileLinks.linkedin} target="_blank" rel="noreferrer">
           Find me on LinkedIn <ArrowUpRight size={18} aria-hidden />
         </a>

@@ -191,7 +191,7 @@ function writeChanged(path: string, text: string) {
 
 export function generateBlog(routes: Map<string, string>) {
   const articles = posts.map(readPost);
-  const pages = new Map([["/", "2026-12-23"]]);
+  const pages = new Map([["/", "2026-12-24"], ["/services", "2026-12-24"]]);
   const projectDates: Record<string, string> = {
     "/projects/arohon": "2026-12-20",
     "/projects/loome": "2026-12-20",

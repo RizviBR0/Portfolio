@@ -48,7 +48,7 @@ export function HeroSection() {
         </h1>
         <p>Co-Founder &amp; Head of Engineering at{" "}
           <a href={profileLinks.arohon} target="_blank" rel="noreferrer">Arohon</a>.<br />
-          Based in Dhaka, Bangladesh.
+          Based in Dhaka, Bangladesh. <a href="/services">View services</a>
         </p>
       </section>
       <ProfileCard />

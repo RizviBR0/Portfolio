@@ -6,7 +6,7 @@ import { PostCard } from "../src/components/PostCard.tsx";
 import { posts, postPath, coverPath, type Post } from "../src/data/blog.ts";
 import { printCovers } from "./covers.ts";
 
-const base = "https://rizvibr0.me";
+const base = "https://rizvi.pro.bd";
 const author = { "@type": "Person", "@id": base + "/#person", name: "Sabbir Rizvi", url: base + "/" };
 const blogTitle = "Product engineering, design and AI blog";
 const description = "Sabbir Rizvi’s field notes from Dhaka on building web and mobile apps, designing products, working with AI and hiring developers in Bangladesh.";

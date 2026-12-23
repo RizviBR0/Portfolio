@@ -1,5 +1,5 @@
 import { ArrowLeft, ArrowRight, ArrowUpRight } from "lucide-react";
-import { RiGithubFill } from "@remixicon/react";
+import { RiAppleFill, RiGithubFill, RiGooglePlayFill } from "@remixicon/react";
 import { projects } from "../data/projectsData";
 import type { ProjectItem } from "../types/project";
 import { Gallery } from "./Gallery";
@@ -22,6 +22,16 @@ export function ProjectCaseStudy({ project }: { project: ProjectItem }) {
             <a href={project.link} className="ink-button" target="_blank" rel="noreferrer">
               Visit {project.name}<ArrowUpRight size={16} aria-hidden />
             </a>
+            {project.stores && (
+              <div className="store-links">
+                <a href={project.stores.android} className="text-link" target="_blank" rel="noreferrer">
+                  <RiGooglePlayFill size={19} aria-hidden />Google Play
+                </a>
+                <a href={project.stores.ios} className="text-link" target="_blank" rel="noreferrer">
+                  <RiAppleFill size={21} aria-hidden />App Store
+                </a>
+              </div>
+            )}
             {project.githubLink && <a href={project.githubLink} className="text-link" target="_blank" rel="noreferrer">
               <RiGithubFill size={19} aria-hidden />Source code
             </a>}

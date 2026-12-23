@@ -9,6 +9,7 @@ export interface ProjectItem {
   label: string;
   link: string;
   githubLink?: string;
+  stores?: { android: string; ios: string };
   role: string;
   since: string;
   summary: string;

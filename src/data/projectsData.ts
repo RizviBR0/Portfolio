@@ -18,6 +18,10 @@ export const projects: ProjectItem[] = [
     name: "Arohon",
     label: "Rides and deliveries in Bangladesh",
     link: "https://arohon.co/",
+    stores: {
+      android: "https://play.google.com/store/apps/details?id=com.arohon.customer",
+      ios: "https://apps.apple.com/us/app/arohon/id6779647566",
+    },
     role: "Co-Founder & Head of Engineering",
     since: "February 2026",
     summary: "I lead engineering at Arohon. I write code for the rider and driver apps and build the tools our team uses to manage trips.",

@@ -6,6 +6,8 @@
 .case header p { max-width: 650px; margin: 24px 0 27px; font-size: clamp(19px, 2vw, 25px); line-height: 1.38; text-wrap: pretty; letter-spacing: -.028em; animation: resolve .68s .1s var(--ease) both; }
 .case-actions { display: flex; gap: 17px 25px; align-items: center; flex-wrap: wrap; }
 .case-actions .ink-button { min-height: 45px; }
+.store-links { display: flex; gap: inherit; flex-wrap: wrap; }
+.store-links a { min-height: 40px; }
 .gallery-stage { position: relative; }
 .gallery-image {
   position: relative;

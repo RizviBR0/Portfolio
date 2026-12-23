@@ -15,6 +15,15 @@ export interface ProjectItem {
   since?: string;
   summary: string;
   stack?: string[];
-  story: { title: string; text: string }[];
+  story: {
+    title: string;
+    text: string;
+    detail?: string;
+    example?: {
+      caption: string;
+      columns: [string, string];
+      rows: [string, string][];
+    };
+  }[];
   gallery: GalleryItem[];
 }

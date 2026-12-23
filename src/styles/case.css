@@ -118,6 +118,32 @@
 .case-notes h2 { font-size: clamp(31px, 3vw, 41px); letter-spacing: -.042em; line-height: 1.12; text-wrap: pretty; }
 .case-notes p { font-size: clamp(17px, 1.58vw, 21px); margin-top: 14px; letter-spacing: -.018em; line-height: 1.53; text-wrap: pretty; }
 .case-notes section + section { margin-top: 47px; }
+.case-example {
+  margin-top: 28px;
+  width: 100%;
+  table-layout: fixed;
+  border-collapse: collapse;
+  font-size: clamp(15px, 1.25vw, 18px);
+  line-height: 1.5;
+  letter-spacing: -.012em;
+  overflow-wrap: anywhere;
+}
+.case-example caption {
+  text-align: left;
+  font-size: 1.2em;
+  letter-spacing: -.025em;
+  font-weight: 610;
+  margin-bottom: 6px;
+}
+.case-example :is(th, td) {
+  text-align: left;
+  vertical-align: top;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--rule);
+}
+.case-example th { font-weight: 580; }
+.case-example th:first-child { width: 34%; padding-right: clamp(10px, 2vw, 24px); }
+.case-example thead th { color: var(--muted); font-size: .92em; padding-block: 9px; }
 .pagination {
   display: flex;
   justify-content: space-between;

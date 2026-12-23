@@ -40,14 +40,25 @@ export const projects: ProjectItem[] = [
       {
         title: "Two phones, one trip",
         text: "A driver accepts a trip just as the rider loses signal. The driver is already on the way, but the rider’s screen still says they’re looking for a ride. Part of my job is making sure both phones show the same trip when the connection comes back.",
+        example: {
+          caption: "One acceptance, three views",
+          columns: ["View", "What matters after acceptance"],
+          rows: [
+            ["Rider", "Show that a driver is on the way and where to meet them. A stale search screen could prompt a second request."],
+            ["Driver", "Keep the accepted pickup in view while the rider reconnects."],
+            ["Support", "Check which trip the rider is calling about and whether a driver accepted it."],
+          ],
+        },
       },
       {
         title: "Before the ride",
         text: "In the rider app, I work on the map, route, fare estimates and bidding. After the rider picks a vehicle, the app needs to find a driver and keep the pickup location current. I use React Native and Expo across both apps, with Kotlin for native Android features.",
+        detail: "The pickup pin does two jobs. It gives the rider a starting point for comparing fares, then becomes the place a driver actually travels to. A pin on the wrong side of a busy road can look close enough on a map and still make the pickup difficult.",
       },
       {
         title: "The view from support",
         text: "When a rider calls about a trip, our team needs to see what happened. I build the Next.js dashboard they use to check a ride, review payments and resolve support requests. The same tools help the team verify drivers and manage deliveries.",
+        detail: "Consider a rider who calls about a charge after a pickup falls through. The team needs to check the trip and the payment separately. Knowing that a driver accepted the request only answers the first half of the question.",
       },
     ],
     gallery: [
@@ -70,14 +81,25 @@ export const projects: ProjectItem[] = [
       {
         title: "Looking for a color",
         text: "Sometimes I remember a shade of pink or the tool a designer used, but can’t remember the project’s name. I made those details searchable in Loome. People can narrow a search by color, category, tool and date, then sort by views or likes.",
+        example: {
+          caption: "Finding a pink mobile interface",
+          columns: ["Control", "How it changes the results"],
+          rows: [
+            ["Color", "Start with pink to recover a visual detail even when the project title says nothing about color."],
+            ["Category and tool", "Narrow the set to mobile work made in Figma if those details sound familiar."],
+            ["Sort order", "Bring the most viewed matches to the top without losing the filters you just chose."],
+          ],
+        },
       },
       {
         title: "Beyond the thumbnail",
         text: "A single image rarely shows an entire interaction. I designed the project page around a gallery, with room for a description, a palette and a conversation. Creators can add or revise work in a separate Studio dashboard.",
+        detail: "Take a checkout redesign. The cover might show the finished order, while the interesting decision sits two screens earlier, where the buyer chooses a delivery option. The gallery gives the designer space to show that sequence and explain the choice alongside it.",
       },
       {
         title: "Who can change what",
         text: "I built the interface in Next.js and wrote the REST API in Express. The server checks the signed-in user’s permissions before changing a project. Moderators have their own tools to review reports and manage content.",
+        detail: "Studio and the public gallery are two ways into the same project. Hiding an edit control on the public page helps readers focus, but anyone can send a request directly to the API. That’s why the permission check lives in Express.",
       },
     ],
     gallery: [
@@ -100,14 +122,25 @@ export const projects: ProjectItem[] = [
       {
         title: "One room for the handoff",
         text: "Sending a file often means sending a second message to explain it. I put files, rich-text notes, links and code in a temporary room. To move from laptop to phone, scan a QR code or enter the four-digit room code.",
+        detail: "For a design handoff, I can put a ZIP of the assets beside a note explaining which logo belongs on a dark background. When the client opens the room on another device, the explanation travels with the files.",
       },
       {
         title: "Skipping the sign-up screen",
         text: "I used anonymous sessions in Supabase so someone can create a space in one click. PostgreSQL policies keep track of who can change its contents, and a recovery key lets an owner get back in after clearing their browser.",
+        detail: "A room code answers “Which room?” Ownership answers “Who can change it?” Keeping those questions separate lets me share a short code with a client while keeping the recovery key private.",
       },
       {
         title: "If the connection drops",
         text: "For large files I added resumable uploads with progress, cancel and retry controls. For smaller pieces of work, like a half-written note, the editor keeps a local draft while the device is offline.",
+        example: {
+          caption: "What survives an interruption?",
+          columns: ["Interruption", "Recovery path"],
+          rows: [
+            ["Upload stalls", "Use the progress indicator to see where the transfer stopped and retry the upload from the point it reached."],
+            ["Editor goes offline", "Keep the unfinished note on that device as a local draft. Other people in the room can’t rely on seeing those edits yet."],
+            ["Browser data is cleared", "Use the recovery key to regain ownership. It can restore access to the room, but it can’t bring back a draft stored only in the browser."],
+          ],
+        },
       },
     ],
     gallery: [
@@ -129,14 +162,24 @@ export const projects: ProjectItem[] = [
       {
         title: "One link, different kinds of work",
         text: "A teacher might sell a workbook and offer an hour of coaching on the same page. I design the storefront so a visitor coming from a social profile can tell what they’ll get and what to do next, even on a small screen.",
+        detail: "On a phone, the difference between “Study guide” and “Exam prep” can be hard to read at a glance. A format and a unit make the choice concrete. One offer is a PDF the student can use today. The other takes 30 minutes of their time.",
       },
       {
         title: "From setup to a live store",
         text: "I work from the first wireframes in Figma through to the React components. I reuse those components in the setup flow and the creator dashboard so editing an offer feels familiar the second time around.",
+        detail: "The first time through setup, the creator is deciding how to describe an offer. Later they might only want to correct the duration of a call. Keeping the same fields and controls in both places gives them a familiar route back to that detail.",
       },
       {
         title: "A checkout that fits the offer",
         text: "With a digital guide, the next thing a buyer needs is the file. With a coaching session, they need a time that works. I build the steps around that difference, from choosing a slot or a download to seeing what happens after payment.",
+        example: {
+          caption: "Two paths through checkout",
+          columns: ["Offer", "What the buyer needs"],
+          rows: [
+            ["PDF guide", "Confirm which guide they’re buying, pay, then find the download. A calendar would add a step with no purpose."],
+            ["Coaching call", "See the session length and choose an available time before paying. The confirmation needs to make the appointment easy to check."],
+          ],
+        },
       },
     ],
     gallery: [
@@ -158,14 +201,26 @@ export const projects: ProjectItem[] = [
       {
         title: "A conversation in context",
         text: "If you have a question about a project, the Live chat button at the bottom of the page opens Linquo right here. On the team side, the inbox shows the conversation, the visitor’s details and which chats need a person to take over.",
+        detail: "The boundary of my work was the portfolio page. Linquo handles the conversation. I control when the browser starts loading chat, how a visitor opens it and what they can do if the third-party script never responds.",
       },
       {
         title: "Loading chat on demand",
         text: "I kept the chat script out of the initial page load. The first click loads the widget, and I wait for its launcher to appear before opening the conversation. Later clicks reopen the same widget.",
+        example: {
+          caption: "From the first click to an open chat",
+          columns: ["State", "Portfolio behavior"],
+          rows: [
+            ["First visit", "Leave the chat script unloaded while the visitor browses projects."],
+            ["Opening", "Load the script and wait for both the launcher element and the widget’s open method. The first click should be enough."],
+            ["Ready", "Call the existing widget directly when the visitor comes back."],
+            ["Unavailable", "Offer email if the script fails or the widget takes longer than 12 seconds to become ready."],
+          ],
+        },
       },
       {
         title: "A way in from the keyboard",
         text: "I added a label to the chat launcher, gave the embedded window a title and made the launcher respond to Enter and Space. If the widget can’t start, I replace the loading message with a direct email link.",
+        detail: "The launcher appears after the page has rendered, so adding a label to the original footer button only covers part of the interaction. I also watch for the controls Linquo inserts and apply the keyboard behavior when they appear.",
       },
     ],
     gallery: [
@@ -186,14 +241,25 @@ export const projects: ProjectItem[] = [
       {
         title: "What’s happening in my store?",
         text: "I wanted sellers to see what customers see. The dashboard pairs a storefront preview with the store’s live status and domain. Below it, recent orders and top products give the sales totals some context. A seller can spot a popular item, then open the catalog to check its stock.",
+        detail: "A store owner checking a slow sales day has two different questions. Can customers reach the store? If so, what are they buying? That’s why the preview and domain sit above the sales breakdown. They give the seller a place to start before interpreting the numbers.",
       },
       {
         title: "One size list for a whole collection",
         text: "A seller listing ten shirts could end up typing the same five sizes ten times. I wanted them to do that work once. Sellers can save a size range as a template and select it for each shirt. They can also look up an existing SKU to fill in product details before setting the price and stock.",
+        detail: "The reusable part is the list of options. Two shirts can both run from XS to XL and have completely different quantities left in medium. The seller still needs to check the stock for the item they’re listing.",
       },
       {
         title: "Paid and still waiting to ship",
         text: "An order can be paid while the parcel is still on the packing table. That distinction shaped how I approached the orders screen. Separate payment and order filters let a seller find paid orders still in processing. When a buyer asks about a charge, the seller can search by transaction ID.",
+        example: {
+          caption: "Three questions at the orders desk",
+          columns: ["Seller’s question", "Where to look"],
+          rows: [
+            ["What can I pack?", "Filter for paid orders still in processing to build a packing list."],
+            ["Has this parcel left?", "Check the order status. A successful charge alone can’t tell the buyer whether the parcel shipped."],
+            ["Which order was charged?", "Search by the transaction ID on the buyer’s receipt, especially when the same person has placed several orders."],
+          ],
+        },
       },
     ],
     gallery: [
@@ -217,14 +283,25 @@ export const projects: ProjectItem[] = [
       {
         title: "Finding an idea",
         text: "I kept search and category filters next to the public feed. The interface waits for a short pause in typing before asking the server for matches, so a search doesn’t send a request for every keystroke.",
+        detail: "The delay is a tradeoff. A long pause makes the feed feel unresponsive, while an immediate request spends time searching for fragments the reader is still typing. Keeping the category control beside the query also gives readers a way to narrow a broad term.",
       },
       {
         title: "Picking up a conversation",
         text: "An interesting discussion can disappear down a busy feed. I added a personal dashboard where founders can revisit comments they’ve left, edit submissions and find the ideas they’ve shared.",
+        example: {
+          caption: "Returning to an idea a week later",
+          columns: ["What I remember", "Where I’d start"],
+          rows: [
+            ["The subject", "Use a keyword and category in the public feed when I can remember the topic but forget the title."],
+            ["The feedback I gave", "Find my comment in the dashboard and use it to pick up the discussion, even if the idea has slipped down the feed."],
+            ["The pitch I wrote", "Open my submissions to revise the original idea after reading the feedback."],
+          ],
+        },
       },
       {
         title: "Editing your own work",
         text: "I designed the submission flow in React and built the API with Node.js and Express. The API verifies the user’s session and checks ownership before it lets anyone update an idea or comment in MongoDB.",
+        detail: "One discussion can have several owners at the content level. If I leave a comment on another founder’s pitch, I should be able to fix a typo in my reply without gaining permission to rewrite their pitch. The API has to check the specific record being edited.",
       },
     ],
     gallery: [

@@ -46,10 +46,27 @@ export function ProjectCaseStudy({ project }: { project: ProjectItem }) {
             {project.stack && <><dt>Built with</dt><dd>{project.stack.join(", ")}</dd></>}
           </dl>
           <div>
-            {project.story.map(({ title, text }) => (
+            {project.story.map(({ title, text, detail, example }) => (
               <section key={title}>
                 <Reveal><h2>{title}</h2></Reveal>
                 <p>{text}</p>
+                {detail && <p>{detail}</p>}
+                {example && (
+                  <table className="case-example">
+                    <caption>{example.caption}</caption>
+                    <thead>
+                      <tr>{example.columns.map(column => <th scope="col" key={column}>{column}</th>)}</tr>
+                    </thead>
+                    <tbody>
+                      {example.rows.map(([label, description]) => (
+                        <tr key={label}>
+                          <th scope="row">{label}</th>
+                          <td>{description}</td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                )}
               </section>
             ))}
           </div>

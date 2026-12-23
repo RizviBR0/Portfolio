@@ -7,7 +7,7 @@ export const profileLinks = {
   github: "https://github.com/RizviBR0",
   linkedin: "https://www.linkedin.com/in/sabbirrizvi/",
   facebook: "https://facebook.com/rizvibr0",
-  resume: "https://drive.google.com/file/d/1J2_CABzJXbYihhgVVKg6fpMXYCKVH3Dd/view",
+  resume: "https://drive.google.com/file/d/1d2j3ROXkfSnsD4AiGyU_-bmoM_ZSf6He/view?usp=sharing",
   arohon: "https://arohon.co/about",
 } as const;
 

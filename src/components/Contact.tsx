@@ -20,7 +20,9 @@ export function GlassControl({ label, children, className, onClick, tint = .12 }
   if (reduced) return fallback;
   return (
     <Suspense fallback={fallback}>
-      <GlassButton {...props} pull={false} tint={tint} tempo="quick">{children}</GlassButton>
+      <GlassButton {...props} pull={false} tint={tint} tempo="quick" backdrop=".profile-card" live>
+        {children}
+      </GlassButton>
     </Suspense>
   );
 }

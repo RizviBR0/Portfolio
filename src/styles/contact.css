@@ -150,23 +150,3 @@ dialog::backdrop { background: rgb(12 6 17 / 42%); backdrop-filter: blur(9px); }
   .contact-modal .email-line a svg { display: none; }
   .outro .copy { width: 35px; height: 35px; }
 }
-
-/* Linquo positions and animates its launcher with inline styles. */
-#linquo-chat-bubble {
-  background: var(--ink) !important;
-  border: 1px solid var(--rule);
-  box-shadow: 0 0 0 3px var(--paper), 0 6px 20px #140e1926 !important;
-}
-#linquo-chat-bubble svg { filter: invert(1); }
-[data-theme="dark"] #linquo-chat-bubble svg { filter: none; }
-#linquo-chat-bubble:focus-visible {
-  outline: 3px solid var(--focus);
-  outline-offset: 5px;
-}
-@media (max-width: 760px) {
-  #linquo-chat-bubble {
-    width: 50px !important;
-    height: 50px !important;
-    bottom: calc(16px + env(safe-area-inset-bottom)) !important;
-  }
-}

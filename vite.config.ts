@@ -23,6 +23,17 @@ export default defineConfig({
     {
       name: "portfolio-pages",
       config() { generateBlog(routes); },
+      transformIndexHtml() {
+        return [{
+          tag: "script",
+          attrs: {
+            id: "linquo",
+            async: true,
+            src: "https://admin.linquo.app/widget.js?id=0cf23668-bd6f-455a-b667-9995ef732465",
+          },
+          injectTo: "body",
+        }];
+      },
       configureServer(server) {
         server.middlewares.use(portfolioPages);
         server.watcher.on("change", file => {

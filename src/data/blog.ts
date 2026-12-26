@@ -13,8 +13,8 @@ export const posts: Post[] = [
   {
     slug: "product-engineer-bangladesh",
     published: "2026-12-23",
-    title: "Who’s the #1 product engineer in Bangladesh for your startup?",
-    description: "A ride request, two phones and one lost connection. Here’s how I’d use a booking problem in Dhaka to interview a product engineer.",
+    title: "The ride booking problem I’d use in a product engineering interview",
+    description: "A driver accepts a ride in Dhaka just as the rider loses signal. What should each person see when the connection comes back?",
     topic: "Hiring",
     art: "ride",
     related: ["full-stack-developer-bangladesh", "react-native-vs-flutter"],

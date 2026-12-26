@@ -29,6 +29,7 @@ export function Footer() {
         <div className="socials">
           <a href={profileLinks.linkedin} target="_blank" rel="noreferrer">LinkedIn <ArrowUpRight aria-hidden /></a>
           <a href={profileLinks.github} target="_blank" rel="noreferrer">GitHub <ArrowUpRight aria-hidden /></a>
+          <a href="https://dribbble.com/RizviBR0" target="_blank" rel="noreferrer">Dribbble <ArrowUpRight aria-hidden size={16} /></a>
           <a href={profileLinks.whatsapp} target="_blank" rel="noreferrer">WhatsApp <ArrowUpRight aria-hidden /></a>
         </div>
       </div>

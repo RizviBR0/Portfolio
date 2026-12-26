@@ -25,8 +25,8 @@ function ProfileCard() {
         <ParticlePortrait />
       </div>
       <div className="identity">
-        <h2>Sabbir Rizvi</h2>
-        <p>Product Engineer</p>
+        <h2 style={{ fontSize: "clamp(23px, 10.1cqw, 39px)" }}>Sabbir Hossain Rizvi</h2>
+        <p>Full-Stack Product Engineer</p>
       </div>
       <div className="card-actions">
         <ContactButton />
@@ -42,14 +42,16 @@ export function HeroSection() {
       <Navbar />
       <section className="intro" aria-label="Introduction">
         <h1>
-          <span>I design and</span>{" "}
-          <span>build apps for</span>{" "}
-          <span><em>web &amp; mobile.</em></span>
+          <span>I build the apps</span>{" "}
+          <span>on both sides</span>{" "}
+          <span><em>of a ride.</em></span>
         </h1>
-        <p>Co-Founder &amp; Head of Engineering at{" "}
-          <a href={profileLinks.arohon} target="_blank" rel="noreferrer">Arohon</a>.<br />
-          Based in Dhaka, Bangladesh. <a href="/services">View services</a>
-        </p>
+        <p>I’m Sabbir, a full-stack product engineer in Dhaka. I build Arohon’s rider and driver apps, the dashboard our support team uses and checkout at Flexpoint.</p>
+        <div className="case-actions" style={{ marginTop: "1.35rem", gap: "0.85rem 1.2rem" }}>
+          <a className="ink-button" href="/projects/arohon">See how a ride works</a>
+          <a className="text-link" href={profileLinks.resume} target="_blank" rel="noreferrer">View résumé</a>
+          <a className="text-link" href="/services">Hire me for a project</a>
+        </div>
       </section>
       <ProfileCard />
     </div>

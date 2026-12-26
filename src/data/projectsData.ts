@@ -26,7 +26,7 @@ export const projects: ProjectItem[] = [
   {
     slug: "arohon",
     name: "Arohon",
-    label: "Rides and deliveries in Bangladesh",
+    label: "Rider, driver and support apps",
     link: "https://arohon.co/",
     stores: {
       android: "https://play.google.com/store/apps/details?id=com.arohon.customer",
@@ -34,12 +34,12 @@ export const projects: ProjectItem[] = [
     },
     role: "Co-Founder & Head of Engineering",
     since: "February 2026",
-    summary: "I lead engineering at Arohon. I write code for the rider and driver apps and build the tools our team uses to manage trips.",
+    summary: "I co-founded Arohon and lead engineering. A single booking has to make sense on two phones and at the support desk. I built the rider and driver apps and the dashboard our team uses to check a trip.",
     stack: ["React Native", "Expo", "TypeScript", "Kotlin", "Next.js", "Supabase", "PostgreSQL"],
     story: [
       {
-        title: "Two phones, one trip",
-        text: "A driver accepts a trip just as the rider loses signal. The driver is already on the way, but the rider’s screen still says they’re looking for a ride. Part of my job is making sure both phones show the same trip when the connection comes back.",
+        title: "When the rider loses signal",
+        text: "A driver accepts a trip just as the rider loses signal. The driver is already on the way, but the rider’s screen still says they’re looking for a ride. I built the reconnect logic so the rider sees the accepted trip when the phone comes back online. Otherwise, they might book again while the first driver is on the way.",
         example: {
           caption: "One acceptance, three views",
           columns: ["View", "What matters after acceptance"],
@@ -65,6 +65,171 @@ export const projects: ProjectItem[] = [
       { src: booking, alt: "Arohon’s route map with vehicle choices, pickup times and fares" },
       { src: home, alt: "Arohon home screen with rides, intercity trips, rentals and delivery options" },
       { src: parcel, alt: "Arohon’s instant and regular parcel delivery choices" },
+    ],
+  },
+  {
+    slug: "woff-space",
+    name: "Woff Space",
+    label: "File sharing and live notes",
+    link: "https://woff-three.vercel.app/",
+    githubLink: "https://github.com/RizviBR0/Woff",
+    role: "Design & full-stack development",
+    since: "November 2025",
+    summary: "I built Woff Space to send files and notes together. A client can open the room and download the work without signing up.",
+    stack: ["Next.js", "TypeScript", "Tailwind CSS", "Supabase", "PostgreSQL", "TipTap"],
+    story: [
+      {
+        title: "Why did I have to refresh to see an edit?",
+        text: "I opened a room in two sessions. Both showed up as online. When I saved an edit in one, the other kept showing the old note until I reloaded it. The change was already in Postgres.",
+        detail: "Supabase takes the token it has when subscribe() runs. Sometimes the listener started while the token was still on the way. I moved the first subscription behind the session check. My test holds that check open and closes the room in one run. When the token arrives, the open room should subscribe once and the closed one should never subscribe.",
+      },
+      {
+        title: "Sharing the files",
+        text: "Sending a file often means sending a second message to explain it. I put files, rich-text notes, links and code in a temporary room. To move from laptop to phone, scan a QR code or enter the four-digit room code.",
+        detail: "For a design handoff, I can put a ZIP of the assets beside a note explaining which logo belongs on a dark background. When the client opens the room on another device, the explanation travels with the files.",
+      },
+      {
+        title: "Skipping the sign-up screen",
+        text: "I used anonymous sessions in Supabase so someone can create a space in one click. PostgreSQL policies keep track of who can change its contents, and a recovery key lets an owner get back in after clearing their browser.",
+      },
+      {
+        title: "If the connection drops",
+        text: "For large files I added resumable uploads with progress, cancel and retry controls. For smaller pieces of work, like a half-written note, the editor keeps a local draft while the device is offline.",
+        example: {
+          caption: "What survives an interruption?",
+          columns: ["Interruption", "Recovery path"],
+          rows: [
+            ["Upload stalls", "Use the progress indicator to see where the transfer stopped and retry the upload from the point it reached."],
+            ["Editor goes offline", "Keep the unfinished note on that device as a local draft. Other people in the room can’t rely on seeing those edits yet."],
+            ["Browser data is cleared", "Use the recovery key to regain ownership. It can restore access to the room, but it can’t bring back a draft stored only in the browser."],
+          ],
+        },
+      },
+    ],
+    gallery: [
+      { src: woff, alt: "The Woff Space home page with controls to start or join a room" },
+      { src: room, alt: "Woff’s mobile file sharing and room entry screens" },
+      { src: rooms, alt: "Light and dark versions of the Woff Space interface" },
+    ],
+  },
+  {
+    slug: "flexpoint",
+    name: "Flexpoint",
+    label: "Storefronts and checkout",
+    link: "https://www.flexpoint.store/",
+    role: "Co-Founder, product design & development",
+    focus: "Storefronts, creator tools and checkout",
+    stack: ["React", "Next.js", "TypeScript", "Tailwind CSS", "Figma"],
+    summary: "A creator can sell a PDF and a coaching call on the same page. Only one needs a calendar. I co-founded Flexpoint and took the storefront and checkout from Figma into React.",
+    story: [
+      {
+        title: "One link, different kinds of work",
+        text: "A teacher might sell a workbook and offer an hour of coaching on the same page. I design the storefront so a visitor coming from a social profile can tell what they’ll get and what to do next, even on a small screen.",
+        detail: "On a phone, the difference between “Study guide” and “Exam prep” can be hard to read at a glance. A format and a unit make the choice concrete. One offer is a PDF the student can use today. The other takes 30 minutes of their time.",
+      },
+      {
+        title: "From setup to a live store",
+        text: "I work from the first wireframes in Figma through to the React components. I reuse those components in the setup flow and the creator dashboard so editing an offer feels familiar the second time around.",
+        detail: "The first time through setup, the creator is deciding how to describe an offer. Later they might only want to correct the duration of a call. Keeping the same fields and controls in both places gives them a familiar route back to that detail.",
+      },
+      {
+        title: "A checkout that fits the offer",
+        text: "With a digital guide, the next thing a buyer needs is the file. With a coaching session, they need a time that works. I build the steps around that difference, from choosing a slot or a download to seeing what happens after payment.",
+        example: {
+          caption: "Two paths through checkout",
+          columns: ["Offer", "What the buyer needs"],
+          rows: [
+            ["PDF guide", "Confirm which guide they’re buying, pay, then find the download. A calendar would add a step with no purpose."],
+            ["Coaching call", "See the session length and choose an available time before paying. The confirmation needs to make the appointment easy to check."],
+          ],
+        },
+      },
+    ],
+    gallery: [
+      { src: flexpoint, alt: "Flexpoint’s storefront introduction for creators selling courses, downloads and bookings" },
+      { src: flexpointOffers, alt: "Booking a paid call and delivering a digital product on Flexpoint" },
+      { src: flexpointMobile, alt: "Flexpoint’s mobile landing page with the creator signup action" },
+    ],
+  },
+  {
+    slug: "linquo",
+    name: "Linquo",
+    label: "Chat widget integration",
+    link: "https://www.linquo.app/",
+    role: "Frontend integration",
+    focus: "Live chat, accessibility and loading performance",
+    stack: ["React", "TypeScript", "Linquo widget"],
+    summary: "Linquo brings AI answers and human support into one inbox. I integrated its live chat into this portfolio so you can ask about a project while you’re looking at it.",
+    story: [
+      {
+        title: "A conversation in context",
+        text: "If you have a question about a project, the Live chat button at the bottom of the page opens Linquo right here. On the team side, the inbox shows the conversation, the visitor’s details and which chats need a person to take over.",
+        detail: "The boundary of my work was the portfolio page. Linquo handles the conversation. I control when the browser starts loading chat, how a visitor opens it and what they can do if the third-party script never responds.",
+      },
+      {
+        title: "Loading chat on demand",
+        text: "I kept the chat script out of the initial page load. The first click loads the widget, and I wait for its launcher to appear before opening the conversation. Later clicks reopen the same widget.",
+        example: {
+          caption: "From the first click to an open chat",
+          columns: ["State", "Portfolio behavior"],
+          rows: [
+            ["First visit", "Leave the chat script unloaded while the visitor browses projects."],
+            ["Opening", "Load the script and wait for both the launcher element and the widget’s open method. The first click should be enough."],
+            ["Ready", "Call the existing widget directly when the visitor comes back."],
+            ["Unavailable", "Offer email if the script fails or the widget takes longer than 12 seconds to become ready."],
+          ],
+        },
+      },
+      {
+        title: "A way in from the keyboard",
+        text: "I added a label to the chat launcher, gave the embedded window a title and made the launcher respond to Enter and Space. If the widget can’t start, I replace the loading message with a direct email link.",
+        detail: "The launcher appears after the page has rendered, so adding a label to the original footer button only covers part of the interaction. I also watch for the controls Linquo inserts and apply the keyboard behavior when they appear.",
+      },
+    ],
+    gallery: [
+      { src: linquoInbox, alt: "Linquo’s shared inbox with a customer conversation, AI reply and team handoff controls" },
+      { src: linquo, alt: "Linquo’s Chat widget integration overview on desktop" },
+      { src: linquoMobile, alt: "Linquo on mobile with the chat launcher in the lower corner" },
+    ],
+  },
+  {
+    slug: "sellium",
+    name: "Sellium",
+    label: "Seller dashboard UX",
+    link: "https://www.sellium.store/",
+    role: "Seller dashboard UX",
+    focus: "Product setup, inventory and order tracking",
+    summary: "Sellium gives each vendor a storefront and a dashboard to run it. I focused on the work behind the counter, from listing a shirt in five sizes to finding a paid order that still needs to ship.",
+    story: [
+      {
+        title: "What’s happening in my store?",
+        text: "I wanted sellers to see what customers see. The dashboard pairs a storefront preview with the store’s live status and domain. Below it, recent orders and top products give the sales totals some context. A seller can spot a popular item, then open the catalog to check its stock.",
+        detail: "A store owner checking a slow sales day has two different questions. Can customers reach the store? If so, what are they buying? That’s why the preview and domain sit above the sales breakdown. They give the seller a place to start before interpreting the numbers.",
+      },
+      {
+        title: "One size list for a whole collection",
+        text: "A seller listing ten shirts could end up typing the same five sizes ten times. I wanted them to do that work once. Sellers can save a size range as a template and select it for each shirt. They can also look up an existing SKU to fill in product details before setting the price and stock.",
+        detail: "The reusable part is the list of options. Two shirts can both run from XS to XL and have completely different quantities left in medium. The seller still needs to check the stock for the item they’re listing.",
+      },
+      {
+        title: "Paid and still waiting to ship",
+        text: "An order can be paid while the parcel is still on the packing table. That distinction shaped how I approached the orders screen. Separate payment and order filters let a seller find paid orders still in processing. When a buyer asks about a charge, the seller can search by transaction ID.",
+        example: {
+          caption: "Three questions at the orders desk",
+          columns: ["Seller’s question", "Where to look"],
+          rows: [
+            ["What can I pack?", "Filter for paid orders still in processing to build a packing list."],
+            ["Has this parcel left?", "Check the order status. A successful charge alone can’t tell the buyer whether the parcel shipped."],
+            ["Which order was charged?", "Search by the transaction ID on the buyer’s receipt, especially when the same person has placed several orders."],
+          ],
+        },
+      },
+    ],
+    gallery: [
+      { src: selliumDashboard, alt: "Sellium dashboard mockup with a sample storefront, recent orders and top products" },
+      { src: selliumVariants, alt: "Variant template mockup with reusable sizes, colors and materials for a sample catalog" },
+      { src: selliumOrders, alt: "Orders mockup showing separate shipping and payment states for sample purchases" },
+      { src: selliumMobile, alt: "Sellium’s mobile login form and guidance for sellers working with a team" },
     ],
   },
   {
@@ -106,167 +271,6 @@ export const projects: ProjectItem[] = [
       { src: loome, alt: "Loome home page with a pink illustrated hero and browsing controls" },
       { src: showcase, alt: "A published design on Loome, shown on mobile and desktop" },
       { src: studio, alt: "Loome’s gallery, landing page and project views" },
-    ],
-  },
-  {
-    slug: "woff-space",
-    name: "Woff Space",
-    label: "Share files without signing up",
-    link: "https://woff-three.vercel.app/",
-    githubLink: "https://github.com/RizviBR0/Woff",
-    role: "Design & full-stack development",
-    since: "November 2025",
-    summary: "I built Woff Space so a client can open a link, pick up a file and read the instructions in the same browser tab.",
-    stack: ["Next.js", "TypeScript", "Tailwind CSS", "Supabase", "PostgreSQL", "TipTap"],
-    story: [
-      {
-        title: "One room for the handoff",
-        text: "Sending a file often means sending a second message to explain it. I put files, rich-text notes, links and code in a temporary room. To move from laptop to phone, scan a QR code or enter the four-digit room code.",
-        detail: "For a design handoff, I can put a ZIP of the assets beside a note explaining which logo belongs on a dark background. When the client opens the room on another device, the explanation travels with the files.",
-      },
-      {
-        title: "Skipping the sign-up screen",
-        text: "I used anonymous sessions in Supabase so someone can create a space in one click. PostgreSQL policies keep track of who can change its contents, and a recovery key lets an owner get back in after clearing their browser.",
-        detail: "A room code answers “Which room?” Ownership answers “Who can change it?” Keeping those questions separate lets me share a short code with a client while keeping the recovery key private.",
-      },
-      {
-        title: "If the connection drops",
-        text: "For large files I added resumable uploads with progress, cancel and retry controls. For smaller pieces of work, like a half-written note, the editor keeps a local draft while the device is offline.",
-        example: {
-          caption: "What survives an interruption?",
-          columns: ["Interruption", "Recovery path"],
-          rows: [
-            ["Upload stalls", "Use the progress indicator to see where the transfer stopped and retry the upload from the point it reached."],
-            ["Editor goes offline", "Keep the unfinished note on that device as a local draft. Other people in the room can’t rely on seeing those edits yet."],
-            ["Browser data is cleared", "Use the recovery key to regain ownership. It can restore access to the room, but it can’t bring back a draft stored only in the browser."],
-          ],
-        },
-      },
-    ],
-    gallery: [
-      { src: woff, alt: "The Woff Space home page with controls to start or join a room" },
-      { src: room, alt: "Woff’s mobile file sharing and room entry screens" },
-      { src: rooms, alt: "Light and dark versions of the Woff Space interface" },
-    ],
-  },
-  {
-    slug: "flexpoint",
-    name: "Flexpoint",
-    label: "Storefronts for creators",
-    link: "https://www.flexpoint.store/",
-    role: "Co-Founder, product design & development",
-    focus: "Storefronts, creator tools and checkout",
-    stack: ["React", "Next.js", "TypeScript", "Tailwind CSS", "Figma"],
-    summary: "I co-founded Flexpoint to help creators sell from a single link. I design and build the storefront, the tools creators use to set it up and the checkout their customers see.",
-    story: [
-      {
-        title: "One link, different kinds of work",
-        text: "A teacher might sell a workbook and offer an hour of coaching on the same page. I design the storefront so a visitor coming from a social profile can tell what they’ll get and what to do next, even on a small screen.",
-        detail: "On a phone, the difference between “Study guide” and “Exam prep” can be hard to read at a glance. A format and a unit make the choice concrete. One offer is a PDF the student can use today. The other takes 30 minutes of their time.",
-      },
-      {
-        title: "From setup to a live store",
-        text: "I work from the first wireframes in Figma through to the React components. I reuse those components in the setup flow and the creator dashboard so editing an offer feels familiar the second time around.",
-        detail: "The first time through setup, the creator is deciding how to describe an offer. Later they might only want to correct the duration of a call. Keeping the same fields and controls in both places gives them a familiar route back to that detail.",
-      },
-      {
-        title: "A checkout that fits the offer",
-        text: "With a digital guide, the next thing a buyer needs is the file. With a coaching session, they need a time that works. I build the steps around that difference, from choosing a slot or a download to seeing what happens after payment.",
-        example: {
-          caption: "Two paths through checkout",
-          columns: ["Offer", "What the buyer needs"],
-          rows: [
-            ["PDF guide", "Confirm which guide they’re buying, pay, then find the download. A calendar would add a step with no purpose."],
-            ["Coaching call", "See the session length and choose an available time before paying. The confirmation needs to make the appointment easy to check."],
-          ],
-        },
-      },
-    ],
-    gallery: [
-      { src: flexpoint, alt: "Flexpoint’s storefront introduction for creators selling courses, downloads and bookings" },
-      { src: flexpointOffers, alt: "Booking a paid call and delivering a digital product on Flexpoint" },
-      { src: flexpointMobile, alt: "Flexpoint’s mobile landing page with the creator signup action" },
-    ],
-  },
-  {
-    slug: "linquo",
-    name: "Linquo",
-    label: "AI support and live chat",
-    link: "https://www.linquo.app/",
-    role: "Frontend integration",
-    focus: "Live chat, accessibility and loading performance",
-    stack: ["React", "TypeScript", "Linquo widget"],
-    summary: "Linquo brings AI answers and human support into one inbox. I integrated its live chat into this portfolio so you can ask about a project while you’re looking at it.",
-    story: [
-      {
-        title: "A conversation in context",
-        text: "If you have a question about a project, the Live chat button at the bottom of the page opens Linquo right here. On the team side, the inbox shows the conversation, the visitor’s details and which chats need a person to take over.",
-        detail: "The boundary of my work was the portfolio page. Linquo handles the conversation. I control when the browser starts loading chat, how a visitor opens it and what they can do if the third-party script never responds.",
-      },
-      {
-        title: "Loading chat on demand",
-        text: "I kept the chat script out of the initial page load. The first click loads the widget, and I wait for its launcher to appear before opening the conversation. Later clicks reopen the same widget.",
-        example: {
-          caption: "From the first click to an open chat",
-          columns: ["State", "Portfolio behavior"],
-          rows: [
-            ["First visit", "Leave the chat script unloaded while the visitor browses projects."],
-            ["Opening", "Load the script and wait for both the launcher element and the widget’s open method. The first click should be enough."],
-            ["Ready", "Call the existing widget directly when the visitor comes back."],
-            ["Unavailable", "Offer email if the script fails or the widget takes longer than 12 seconds to become ready."],
-          ],
-        },
-      },
-      {
-        title: "A way in from the keyboard",
-        text: "I added a label to the chat launcher, gave the embedded window a title and made the launcher respond to Enter and Space. If the widget can’t start, I replace the loading message with a direct email link.",
-        detail: "The launcher appears after the page has rendered, so adding a label to the original footer button only covers part of the interaction. I also watch for the controls Linquo inserts and apply the keyboard behavior when they appear.",
-      },
-    ],
-    gallery: [
-      { src: linquoInbox, alt: "Linquo’s shared inbox with a customer conversation, AI reply and team handoff controls" },
-      { src: linquo, alt: "Linquo’s AI support and live chat overview on desktop" },
-      { src: linquoMobile, alt: "Linquo on mobile with the chat launcher in the lower corner" },
-    ],
-  },
-  {
-    slug: "sellium",
-    name: "Sellium",
-    label: "Multi-vendor marketplace",
-    link: "https://www.sellium.store/",
-    role: "Seller dashboard UX",
-    focus: "Product setup, inventory and order tracking",
-    summary: "Sellium gives each vendor a storefront and a dashboard to run it. I focused on the work behind the counter, from listing a shirt in five sizes to finding a paid order that still needs to ship.",
-    story: [
-      {
-        title: "What’s happening in my store?",
-        text: "I wanted sellers to see what customers see. The dashboard pairs a storefront preview with the store’s live status and domain. Below it, recent orders and top products give the sales totals some context. A seller can spot a popular item, then open the catalog to check its stock.",
-        detail: "A store owner checking a slow sales day has two different questions. Can customers reach the store? If so, what are they buying? That’s why the preview and domain sit above the sales breakdown. They give the seller a place to start before interpreting the numbers.",
-      },
-      {
-        title: "One size list for a whole collection",
-        text: "A seller listing ten shirts could end up typing the same five sizes ten times. I wanted them to do that work once. Sellers can save a size range as a template and select it for each shirt. They can also look up an existing SKU to fill in product details before setting the price and stock.",
-        detail: "The reusable part is the list of options. Two shirts can both run from XS to XL and have completely different quantities left in medium. The seller still needs to check the stock for the item they’re listing.",
-      },
-      {
-        title: "Paid and still waiting to ship",
-        text: "An order can be paid while the parcel is still on the packing table. That distinction shaped how I approached the orders screen. Separate payment and order filters let a seller find paid orders still in processing. When a buyer asks about a charge, the seller can search by transaction ID.",
-        example: {
-          caption: "Three questions at the orders desk",
-          columns: ["Seller’s question", "Where to look"],
-          rows: [
-            ["What can I pack?", "Filter for paid orders still in processing to build a packing list."],
-            ["Has this parcel left?", "Check the order status. A successful charge alone can’t tell the buyer whether the parcel shipped."],
-            ["Which order was charged?", "Search by the transaction ID on the buyer’s receipt, especially when the same person has placed several orders."],
-          ],
-        },
-      },
-    ],
-    gallery: [
-      { src: selliumDashboard, alt: "Sellium dashboard mockup with a sample storefront, recent orders and top products" },
-      { src: selliumVariants, alt: "Variant template mockup with reusable sizes, colors and materials for a sample catalog" },
-      { src: selliumOrders, alt: "Orders mockup showing separate shipping and payment states for sample purchases" },
-      { src: selliumMobile, alt: "Sellium’s mobile login form and guidance for sellers working with a team" },
     ],
   },
   {

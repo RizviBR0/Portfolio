@@ -9,9 +9,9 @@ export function AboutSection() {
     <section id="about" className="about-section" aria-labelledby="about-title">
       <div className="bio">
         <Reveal><h2 id="about-title">A little <em>about me</em></h2></Reveal>
-        <p>I’m Sabbir Hossain Rizvi, a full-stack developer and product engineer. I started in UI/UX design in 2018. I wanted to build the interactions I was drawing in Figma, so I learned to code.</p>
-        <p>These days I split my time between two products I co-founded. At Arohon, I work on rides and deliveries in Bangladesh. At Flexpoint, I build storefronts for creators.</p>
-        <p>I take on freelance projects in web and mobile development, UI/UX, logo and brand design, and AI integration. <a href="/services" style={{textDecoration: "underline"}}>Explore my services</a></p>
+        <p>I started designing interfaces at ARUX Studio in 2018. I wanted to build the interactions I was drawing in Figma, so I learned to code. In 2022 I joined Flexlab Studio, where I designed screens, built them in React and tested them across devices.</p>
+        <p>At Arohon I work on what happens when a driver accepts a trip just as the rider loses signal. At Flexpoint the question is often simpler. If you’re buying a PDF, why should you see a calendar?</p>
+        <p>I’m open to product engineering roles and take on selected design and development contracts. <a href="/services" style={{ textDecoration: "underline" }}>Hire me for a project</a> or <a href={profileLinks.email} style={{ textDecoration: "underline" }}>email me about a role</a>.</p>
         <a className="text-link" href={profileLinks.linkedin} target="_blank" rel="noreferrer">
           Find me on LinkedIn <ArrowUpRight size={18} aria-hidden />
         </a>
@@ -37,7 +37,8 @@ export function AboutSection() {
           <AccordionItem headingLevel={4} id="degree" title="Stamford University Bangladesh"
             description="B.Sc. in Computer Science & Engineering">
             <p>January 2023 – February 2027 (expected)</p>
-            <p>My university projects include Acadentra, an exam planner, and Ulala AI, a chatbot that answers questions using university sources.</p>
+            <p>A teammate and I built Acadentra. The university used our seating plans outside three exam rooms during midterms.</p>
+            <a href="https://www.linkedin.com/feed/update/urn:li:activity:7535080300775682048/" className="text-link" target="_blank" rel="noreferrer">See the seating plans <ArrowUpRight size={16} aria-hidden /></a>
           </AccordionItem>
           <AccordionItem headingLevel={4} id="certificates" title="Professional certificates" description="Google and Meta">
             {certificates.map(([name, provider, code]) => (

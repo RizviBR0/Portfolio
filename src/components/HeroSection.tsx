@@ -38,15 +38,15 @@ function ProfileCard() {
 
 export function HeroSection() {
   return (
-    <div className="hero">
+    <div className="hero" style={{ rowGap: "clamp(0px, calc(100vw - 760px), 34px)" }}>
       <Navbar />
-      <section className="intro" aria-label="Introduction">
-        <h1>
-          <span>I build the apps</span>{" "}
-          <span>on both sides</span>{" "}
-          <span><em>of a ride.</em></span>
+      <section className="intro" aria-label="Introduction" style={{ containerType: "inline-size" }}>
+        <h1 style={{ fontSize: "min(13cqw, 87px)" }}>
+          <span>I build the</span>{" "}
+          <span>apps on both</span>{" "}
+          <span><em>sides of a ride.</em></span>
         </h1>
-        <p>I’m Sabbir, a full-stack product engineer in Dhaka. I build Arohon’s rider and driver apps, the dashboard our support team uses and checkout at Flexpoint.</p>
+        <p>I’m Sabbir, a product engineer in Dhaka. I build Arohon’s rider and driver apps and checkout at Flexpoint.</p>
         <div className="case-actions" style={{ marginTop: "1.35rem", gap: "0.85rem 1.2rem" }}>
           <a className="ink-button" href="/projects/arohon">See how a ride works</a>
           <a className="text-link" href={profileLinks.resume} target="_blank" rel="noreferrer">View résumé</a>
